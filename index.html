@@ -357,7 +357,7 @@
           <span class="moon" aria-hidden="true">☾</span>
           <button class="santa-emblem" id="santaTalkButton" type="button" aria-label="Tap Santa to hear his English greeting" aria-pressed="false">🎅</button>
           <div class="gift-row" aria-hidden="true"><span>🎁</span><span>🎄</span><span>🎁</span></div>
-          <div class="art-caption">🎙️ Santa ko sunne ke liye tap karo</div>
+          <div class="art-caption">🔊 Santa ko sunne ke liye kahin bhi tap karo</div>
         </div>
       </section>
 
@@ -486,9 +486,29 @@
     const animatedWish = document.getElementById("animatedWish");
     let countdownInterval = null;
     let storyTimers = [];
+    let santaSpeechRequested = false;
+
+    function playSantaGreeting() {
+      if (santaSpeechRequested || !santaGreeting.paused) return;
+      santaSpeechRequested = true;
+      santaGreeting.currentTime = 0;
+      santaTalkButton.classList.add("speaking");
+      santaTalkButton.setAttribute("aria-pressed", "true");
+      santaAudioStatus.textContent = "Santa is speaking.";
+      const playback = santaGreeting.play();
+      if (playback && typeof playback.catch === "function") {
+        playback.catch(() => {
+          santaSpeechRequested = false;
+          santaTalkButton.classList.remove("speaking");
+          santaTalkButton.setAttribute("aria-pressed", "false");
+          santaAudioStatus.textContent = "Santa's voice could not play. Please tap again.";
+        });
+      }
+    }
 
     writeWishButton.addEventListener("click", (event) => {
       event.preventDefault();
+      playSantaGreeting();
       santaTalkButton.classList.remove("fly-in");
       void santaTalkButton.offsetWidth;
       santaTalkButton.classList.add("fly-in");
@@ -496,38 +516,40 @@
       window.setTimeout(() => form.scrollIntoView({ behavior: "smooth", block: "center" }), 760);
     });
 
-    santaTalkButton.addEventListener("click", async () => {
+    santaTalkButton.addEventListener("click", () => {
       if (!santaGreeting.paused) {
         santaGreeting.pause();
         santaGreeting.currentTime = 0;
+        santaSpeechRequested = false;
         santaTalkButton.classList.remove("speaking");
         santaTalkButton.setAttribute("aria-pressed", "false");
         santaAudioStatus.textContent = "Santa greeting paused.";
         return;
       }
-      santaGreeting.currentTime = 0;
-      santaTalkButton.classList.add("speaking");
-      santaTalkButton.setAttribute("aria-pressed", "true");
-      santaAudioStatus.textContent = "Santa is speaking.";
-      try {
-        await santaGreeting.play();
-      } catch (error) {
-        santaTalkButton.classList.remove("speaking");
-        santaTalkButton.setAttribute("aria-pressed", "false");
-        santaAudioStatus.textContent = "Santa's voice could not play. Please tap again.";
-      }
+      playSantaGreeting();
     });
+
+    // The first tap anywhere starts Santa's greeting. After it finishes,
+    // another tap can play it again. Tapping the Santa itself toggles pause.
+    document.addEventListener("click", (event) => {
+      if (event.target instanceof Element && event.target.closest("#santaTalkButton")) return;
+      playSantaGreeting();
+    });
+
     santaGreeting.addEventListener("ended", () => {
+      santaSpeechRequested = false;
       santaTalkButton.classList.remove("speaking");
       santaTalkButton.setAttribute("aria-pressed", "false");
       santaAudioStatus.textContent = "Santa finished his greeting.";
     });
     santaGreeting.addEventListener("pause", () => {
       if (santaGreeting.ended) return;
+      santaSpeechRequested = false;
       santaTalkButton.classList.remove("speaking");
       santaTalkButton.setAttribute("aria-pressed", "false");
     });
     santaGreeting.addEventListener("error", () => {
+      santaSpeechRequested = false;
       santaAudioStatus.textContent = "Santa's voice audio could not be loaded.";
     });
 
