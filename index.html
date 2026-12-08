@@ -307,6 +307,15 @@
       .count-card { border-radius: 22px; }
       .primary-link { box-shadow: 0 8px 20px rgba(177,48,60,.24); }
     }
+    .santa-emblem { appearance: none; -webkit-appearance: none; padding: 0; color: #fff7e9; cursor: pointer; font-family: inherit; transition: filter .2s, box-shadow .2s; }
+    .santa-emblem:hover { filter: brightness(1.12); box-shadow: 0 0 0 7px rgba(239,200,121,.1), 0 17px 45px rgba(0,0,0,.2); }
+    .santa-emblem.fly-in { animation: santaFlyIn 1.02s cubic-bezier(.18,.84,.24,1) both; }
+    .santa-emblem.speaking { animation: santaTalking .65s ease-in-out infinite; box-shadow: 0 0 0 8px rgba(239,200,121,.14), 0 0 34px rgba(239,200,121,.34); }
+    .button-magic { animation: buttonMagic .44s ease both; }
+    .sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0,0,0,0) !important; white-space: nowrap !important; border: 0 !important; }
+    @keyframes santaFlyIn { 0% { opacity: .25; transform: translate(-145px,-82px) scale(.28) rotate(-24deg); } 58% { opacity: 1; transform: translate(13px,-10px) scale(1.14) rotate(6deg); } 78% { transform: translate(-4px,3px) scale(.97) rotate(-2deg); } 100% { opacity: 1; transform: translate(0,0) scale(1) rotate(0); } }
+    @keyframes santaTalking { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-5px) scale(1.06); } }
+    @keyframes buttonMagic { 0%,100% { filter: brightness(1); } 45% { filter: brightness(1.16); } }
   </style>
 </head>
 <body>
@@ -319,7 +328,7 @@
       </a>
       <div class="top-actions">
         <span class="season-pill">🎄 Christmas 2026</span>
-        <button class="share-button" id="shareButton" type="button">🔗 परिवार को भेजें</button>
+        <button class="share-button" id="shareButton" type="button" title="WhatsApp ya kisi aur app se share karein">📲 परिवार को भेजें</button>
       </div>
     </header>
 
@@ -335,7 +344,7 @@
             <span>⏳ Christmas countdown</span>
           </div>
           <div class="hero-links">
-            <a class="primary-link" href="#wishForm">अपनी wish लिखो <span aria-hidden="true">↓</span></a>
+            <a class="primary-link" id="writeWishButton" href="#wishForm">अपनी wish लिखो <span aria-hidden="true">↓</span></a>
             <a class="secondary-link" href="#countdownCard">Countdown देखो <span aria-hidden="true">✦</span></a>
           </div>
         </div>
@@ -346,9 +355,9 @@
           <span class="art-spark spark-c" aria-hidden="true">✦</span>
           <span class="art-spark spark-d" aria-hidden="true">✧</span>
           <span class="moon" aria-hidden="true">☾</span>
-          <div class="santa-emblem" aria-hidden="true">🎅</div>
+          <button class="santa-emblem" id="santaTalkButton" type="button" aria-label="Tap Santa to hear his English greeting" aria-pressed="false">🎅</button>
           <div class="gift-row" aria-hidden="true"><span>🎁</span><span>🎄</span><span>🎁</span></div>
-          <div class="art-caption">A little wish can make a big smile ✨</div>
+          <div class="art-caption">🎙️ Santa ko sunne ke liye tap karo</div>
         </div>
       </section>
 
@@ -384,7 +393,7 @@
               <textarea id="wish" name="wish" maxlength="500" placeholder="अपनी wish यहाँ लिखो — दिल से, जितनी प्यारी हो उतनी! 🎄" required></textarea>
               <div class="field-hint"><span>अपनी एक wish लिखें (अधिकतम 500 अक्षर)</span><span id="charCount">0 / 500</span></div>
             </div>
-            <button class="submit-button" id="submitButton" type="submit"><span>🎄</span> मेरी wish Santa को भेजो</button>
+            <button class="submit-button" id="submitButton" type="submit"><span>🎄</span> Submit</button>
             <p class="form-status" id="formStatus" aria-live="polite"></p>
           </form>
 
@@ -449,6 +458,8 @@
     </footer>
   </div>
 
+  <audio id="santaGreeting" src="santa-greeting.mp3" preload="auto" playsinline></audio>
+  <span id="santaAudioStatus" class="sr-only" role="status" aria-live="polite"></span>
   <script>
     // Paste the Web App URL from your new Google Sheet Apps Script deployment here.
     // Leave blank for a clearly labelled local preview/demo (submissions will NOT be saved).
@@ -456,6 +467,10 @@
     const CHRISTMAS_TARGET = new Date("2026-12-26T00:00:00+05:30").getTime();
 
     const form = document.getElementById("wishForm");
+    const writeWishButton = document.getElementById("writeWishButton");
+    const santaTalkButton = document.getElementById("santaTalkButton");
+    const santaGreeting = document.getElementById("santaGreeting");
+    const santaAudioStatus = document.getElementById("santaAudioStatus");
     const formStatus = document.getElementById("formStatus");
     const submitButton = document.getElementById("submitButton");
     const sheetStatus = document.getElementById("sheetStatus");
@@ -471,6 +486,59 @@
     const animatedWish = document.getElementById("animatedWish");
     let countdownInterval = null;
     let storyTimers = [];
+
+    writeWishButton.addEventListener("click", (event) => {
+      event.preventDefault();
+      santaTalkButton.classList.remove("fly-in");
+      void santaTalkButton.offsetWidth;
+      santaTalkButton.classList.add("fly-in");
+      window.setTimeout(() => santaTalkButton.classList.remove("fly-in"), 1050);
+      window.setTimeout(() => form.scrollIntoView({ behavior: "smooth", block: "center" }), 760);
+    });
+
+    santaTalkButton.addEventListener("click", async () => {
+      if (!santaGreeting.paused) {
+        santaGreeting.pause();
+        santaGreeting.currentTime = 0;
+        santaTalkButton.classList.remove("speaking");
+        santaTalkButton.setAttribute("aria-pressed", "false");
+        santaAudioStatus.textContent = "Santa greeting paused.";
+        return;
+      }
+      santaGreeting.currentTime = 0;
+      santaTalkButton.classList.add("speaking");
+      santaTalkButton.setAttribute("aria-pressed", "true");
+      santaAudioStatus.textContent = "Santa is speaking.";
+      try {
+        await santaGreeting.play();
+      } catch (error) {
+        santaTalkButton.classList.remove("speaking");
+        santaTalkButton.setAttribute("aria-pressed", "false");
+        santaAudioStatus.textContent = "Santa's voice could not play. Please tap again.";
+      }
+    });
+    santaGreeting.addEventListener("ended", () => {
+      santaTalkButton.classList.remove("speaking");
+      santaTalkButton.setAttribute("aria-pressed", "false");
+      santaAudioStatus.textContent = "Santa finished his greeting.";
+    });
+    santaGreeting.addEventListener("pause", () => {
+      if (santaGreeting.ended) return;
+      santaTalkButton.classList.remove("speaking");
+      santaTalkButton.setAttribute("aria-pressed", "false");
+    });
+    santaGreeting.addEventListener("error", () => {
+      santaAudioStatus.textContent = "Santa's voice audio could not be loaded.";
+    });
+
+    document.querySelectorAll(".share-button, .primary-link, .secondary-link, .submit-button, .another-button").forEach((control) => {
+      control.addEventListener("click", () => {
+        control.classList.remove("button-magic");
+        void control.offsetWidth;
+        control.classList.add("button-magic");
+        window.setTimeout(() => control.classList.remove("button-magic"), 480);
+      });
+    });
 
     function playSantaStory(name, wish) {
       storyTimers.forEach((timer) => clearTimeout(timer));
@@ -543,7 +611,7 @@
       }
 
       submitButton.disabled = true;
-      submitButton.innerHTML = "<span>✨</span> Wish भेजी जा रही है...";
+      submitButton.innerHTML = "<span>✨</span> Submitting...";
       try {
         if (SHEETS_ENDPOINT.trim()) {
           await fetch(SHEETS_ENDPOINT.trim(), {
@@ -569,7 +637,7 @@
       } catch (error) {
         formStatus.textContent = "Wish भेजने में दिक्कत हुई। Internet check करके फिर कोशिश करें।";
         submitButton.disabled = false;
-        submitButton.innerHTML = "<span>🎄</span> मेरी wish Santa को भेजो";
+        submitButton.innerHTML = "<span>🎄</span> Submit";
       }
     });
 
@@ -585,7 +653,7 @@
       form.hidden = false;
       thankYou.hidden = true;
       submitButton.disabled = false;
-      submitButton.innerHTML = "<span>🎄</span> मेरी wish Santa को भेजो";
+      submitButton.innerHTML = "<span>🎄</span> Submit";
       formStatus.textContent = "";
       countdownCard.classList.remove("active");
       countdownCard.classList.add("locked");
@@ -601,21 +669,19 @@
     document.getElementById("shareButton").addEventListener("click", async () => {
       const shareData = {
         title: "Santa's Wish Box · Christmas 2026",
-        text: "अपनी Christmas wish भेजो और countdown शुरू करो! 🎄🎁",
+        text: "Santa's Wish Box par apni Christmas wish likho aur countdown check karo! 🎄🎁",
         url: window.location.href
       };
-      try {
-        if (navigator.share) {
+      const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(`${shareData.text} ${shareData.url}`)}`;
+      if (navigator.share) {
+        try {
           await navigator.share(shareData);
-        } else if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(shareData.url);
-          alert("Website link copy हो गया — अब अपने परिवार को भेजें! 🎄");
-        } else {
-          window.prompt("इस link को copy करके अपने परिवार को भेजें:", shareData.url);
+          return;
+        } catch (error) {
+          if (error.name === "AbortError") return;
         }
-      } catch (error) {
-        if (error.name !== "AbortError") console.warn("Share was not available", error);
       }
+      window.location.href = whatsappUrl;
     });
   </script>
 </body>
