@@ -490,6 +490,10 @@
 
     function playSantaGreeting() {
       if (santaSpeechRequested || !santaGreeting.paused) return;
+      santaGreeting.defaultPlaybackRate = 0.9;
+      santaGreeting.playbackRate = 0.9;
+      if ("preservesPitch" in santaGreeting) santaGreeting.preservesPitch = true;
+      else if ("webkitPreservesPitch" in santaGreeting) santaGreeting.webkitPreservesPitch = true;
       santaSpeechRequested = true;
       santaGreeting.currentTime = 0;
       santaTalkButton.classList.add("speaking");
