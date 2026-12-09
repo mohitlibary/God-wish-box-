@@ -178,6 +178,32 @@
     @keyframes giftArrives { 0% { opacity: 0; transform: translate(70px,36px) scale(.3) rotate(17deg); } 62% { opacity: 1; transform: translate(-7px,-7px) scale(1.13) rotate(-8deg); } 82% { opacity: 1; transform: translate(2px,3px) scale(.96) rotate(3deg); } 100% { opacity: 1; transform: translate(0,0) scale(1) rotate(0); } }
     .another-button { margin-top: 13px; padding: 9px 12px; border: 1px solid #bdd6c1; border-radius: 10px; background: #fff; color: #28543a; font-size: 11px; font-weight: 850; cursor: pointer; }
     .demo-warning { margin-top: 9px !important; color: #765519; }
+    .recovery-panel { margin-top: 15px; padding: 14px; border: 1px solid #e7d2b4; border-radius: 16px; background: rgba(255,255,255,.58); color: #493324; }
+    .recovery-heading { display: flex; align-items: flex-start; gap: 9px; }
+    .recovery-icon { display: grid; width: 34px; height: 34px; flex: 0 0 34px; place-items: center; border-radius: 11px; background: #f4dfbd; font-size: 18px; }
+    .recovery-heading h3 { margin: 0; color: #5a3824; font-size: 14px; font-weight: 900; }
+    .recovery-heading p { margin: 4px 0 0; color: #806a54; font-size: 10.5px; line-height: 1.5; }
+    .recovery-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px; margin-top: 12px; }
+    .recovery-field { min-width: 0; }
+    .recovery-field label { display: block; margin-bottom: 6px; color: #493324; font-size: 10px; font-weight: 850; }
+    .recovery-input { width: 100%; min-width: 0; min-height: 43px; padding: 10px 11px; border: 1px solid #e1cfb6; border-radius: 11px; background: #fff; color: #402c20; font: 700 12px/1.2 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .04em; text-transform: uppercase; }
+    .recovery-input:focus { border-color: #b9824d; outline: 0; box-shadow: 0 0 0 3px rgba(185,130,77,.15); }
+    .recovery-action { min-height: 43px; padding: 10px 12px; border: 0; border-radius: 11px; background: linear-gradient(135deg, #d04a50, #a92f3b); color: #fffaf1; font-size: 11px; font-weight: 900; cursor: pointer; }
+    .recovery-action:disabled { opacity: .65; cursor: wait; }
+    .recovery-status { min-height: 16px; margin: 8px 0 0; color: #785630; font-size: 10.5px; line-height: 1.55; }
+    .recovery-status.error { color: #a1373b; }
+    .recovery-status.success { color: #2f6a40; }
+    .recovery-result { margin-top: 11px; padding: 12px; border: 1px solid #e6d1ad; border-radius: 12px; background: #fffaf1; color: #493324; }
+    .recovery-result[hidden], .recovery-code-card[hidden] { display: none !important; }
+    .recovery-result p { margin: 0 0 7px; font-size: 11px; line-height: 1.6; }
+    .recovered-wish { padding: 10px; border-radius: 10px; background: #fff1db; color: #5a3824; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; font-weight: 700; }
+    .recovery-code-card { margin: 12px 0; padding: 12px; border: 1px dashed #b98b51; border-radius: 13px; background: #fff8e9; color: #493324; }
+    .recovery-code-card p { margin: 0 0 7px !important; font-size: 11px !important; line-height: 1.55 !important; }
+    .recovery-code-value { display: block; margin: 8px 0; padding: 11px; border: 1px solid #ead5b1; border-radius: 10px; background: #fff; color: #7d2b33; text-align: center; font: 900 15px/1.3 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .07em; }
+    .recovery-code-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .recovery-copy { padding: 8px 10px; border: 1px solid #d1b98f; border-radius: 9px; background: #fff; color: #62472d; font-size: 10px; font-weight: 850; cursor: pointer; }
+    .recovery-code-note { color: #765b3c !important; }
+    @media (max-width: 420px) { .recovery-form { grid-template-columns: 1fr; } .recovery-action { width: 100%; } .recovery-code-value { font-size: 14px; } }
     .footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 25px 4px 0; color: rgba(238,240,228,.72); font-size: 10px; line-height: 1.6; }
     .footer strong { color: #f4d28e; }
     .footer a { color: #f4d28e; }
@@ -489,7 +515,7 @@
               <h2>अपनी wish भेजो</h2>
             </div>
           </div>
-          <p class="card-intro">नाम, Age और अपनी एक wish लिखो। Submit करो और Christmas countdown का इंतज़ार शुरू करो।</p>
+          <p class="card-intro">नाम, Age और अपनी एक wish लिखो। Submit के बाद मिला private recovery code save कर लो—refresh या दूसरे phone पर उसी से wish वापस खोलना।</p>
           <div class="sheet-status" id="sheetStatus" role="note"><span aria-hidden="true">✨</span><span>अपनी wish भेजते ही Christmas countdown शुरू होगा।</span></div>
 
           <form id="wishForm" novalidate>
@@ -516,6 +542,29 @@
             <p class="form-status" id="formStatus" aria-live="polite"></p>
           </form>
 
+          <section class="recovery-panel" aria-labelledby="recoveryTitle">
+            <div class="recovery-heading">
+              <span class="recovery-icon" aria-hidden="true">🔐</span>
+              <div>
+                <h3 id="recoveryTitle">Code se apni wish wapas dekho</h3>
+                <p>Submit ke baad mila private code yahan enter karo—refresh ya doosre phone par bhi wish aur countdown wapas khul jayega.</p>
+              </div>
+            </div>
+            <form class="recovery-form" id="recoveryForm">
+              <div class="recovery-field">
+                <label for="recoveryCodeInput">Recovery code</label>
+                <input class="recovery-input" id="recoveryCodeInput" name="recoveryCode" type="text" maxlength="24" placeholder="WISH-ABCD-EFGH-JKLM" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="recoveryStatus">
+              </div>
+              <button class="recovery-action" id="recoverWishButton" type="submit">Wish wapas dekho</button>
+            </form>
+            <p class="recovery-status" id="recoveryStatus" role="status" aria-live="polite"></p>
+            <div class="recovery-result" id="recoveryResult" hidden>
+              <p id="recoveredIdentity"></p>
+              <p class="recovered-wish" id="recoveredWish"></p>
+              <p class="recovery-code-note">Code private rakho—jiske paas code hoga, woh is wish ko dekh sakta hai.</p>
+            </div>
+          </section>
+
           <div class="thank-you" id="thankYou" hidden aria-live="polite">
             <div class="santa-story" id="santaStory" aria-label="Santa comes, opens your letter, reads your wish and brings a gift">
               <p class="story-kicker">✨ SANTA'S CHRISTMAS MAGIC ✨</p>
@@ -537,6 +586,15 @@
             <p class="thanks-title" id="thanksTitle">Wish express रवाना हो गई! 🎁</p>
             <p id="thanksCopy"></p>
             <p class="demo-warning" id="demoWarning" hidden></p>
+            <div class="recovery-code-card" id="recoveryCodeCard" hidden>
+              <p><strong>Apna recovery code save kar lo:</strong></p>
+              <code class="recovery-code-value" id="newRecoveryCode">WISH-XXXX-XXXX-XXXX</code>
+              <p id="recoveryConfirmation"></p>
+              <div class="recovery-code-actions">
+                <button class="recovery-copy" id="copyRecoveryCode" type="button">📋 Code copy karo</button>
+              </div>
+              <p class="recovery-code-note">Code ko screenshot ya note karke rakho. Ise private rakho—code se tumhara naam, age aur wish dikh sakti hai.</p>
+            </div>
             <button class="another-button" id="anotherWish" type="button">किसी और की wish भेजो</button>
           </div>
         </div>
@@ -667,6 +725,17 @@
     const charCount = document.getElementById("charCount");
     const wishField = document.getElementById("wish");
     const demoWarning = document.getElementById("demoWarning");
+    const recoveryForm = document.getElementById("recoveryForm");
+    const recoveryCodeInput = document.getElementById("recoveryCodeInput");
+    const recoverWishButton = document.getElementById("recoverWishButton");
+    const recoveryStatus = document.getElementById("recoveryStatus");
+    const recoveryResult = document.getElementById("recoveryResult");
+    const recoveredIdentity = document.getElementById("recoveredIdentity");
+    const recoveredWish = document.getElementById("recoveredWish");
+    const recoveryCodeCard = document.getElementById("recoveryCodeCard");
+    const newRecoveryCode = document.getElementById("newRecoveryCode");
+    const recoveryConfirmation = document.getElementById("recoveryConfirmation");
+    const copyRecoveryCodeButton = document.getElementById("copyRecoveryCode");
     const santaStory = document.getElementById("santaStory");
     const storyCaption = document.getElementById("storyCaption");
     const animatedWish = document.getElementById("animatedWish");
@@ -685,6 +754,86 @@
     let santaSpeechRequested = false;
     let sleighTimer = null;
     let sleighHideTimer = null;
+    let pendingSubmission = null;
+
+    const RECOVERY_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+    function createRecoveryCode() {
+      if (!window.crypto || typeof window.crypto.getRandomValues !== "function") {
+        throw new Error("This browser cannot create a secure recovery code. Please use the HTTPS site in an updated browser.");
+      }
+      const bytes = new Uint8Array(12);
+      window.crypto.getRandomValues(bytes);
+      const characters = Array.from(bytes, (byte) => RECOVERY_ALPHABET[byte & 31]).join("");
+      return `WISH-${characters.slice(0, 4)}-${characters.slice(4, 8)}-${characters.slice(8, 12)}`;
+    }
+
+    function normalizeRecoveryCode(value) {
+      const compact = String(value || "").toUpperCase().replace(/[\s-]/g, "");
+      if (!/^WISH[A-HJ-NP-Z2-9]{12}$/.test(compact)) return "";
+      return `WISH-${compact.slice(4, 8)}-${compact.slice(8, 12)}-${compact.slice(12, 16)}`;
+    }
+
+    function lookupRecoveryRecord(code) {
+      return new Promise((resolve, reject) => {
+        if (!SHEETS_ENDPOINT.trim()) {
+          reject(new Error("Recovery lookup is not available in preview mode."));
+          return;
+        }
+        const normalized = normalizeRecoveryCode(code);
+        if (!normalized) {
+          reject(new Error("Recovery code ka format sahi nahi hai."));
+          return;
+        }
+        const callbackName = `wishRecovery_${Date.now()}_${Math.random().toString(36).slice(2)}`;
+        const script = document.createElement("script");
+        let settled = false;
+        let timeoutId;
+        const cleanup = () => {
+          if (settled) return;
+          settled = true;
+          window.clearTimeout(timeoutId);
+          script.remove();
+          try { delete window[callbackName]; } catch (ignored) { window[callbackName] = undefined; }
+        };
+        timeoutId = window.setTimeout(() => {
+          cleanup();
+          reject(new Error("Recovery server se jawab nahi mila. Internet check karke dobara try karo."));
+        }, 8500);
+        window[callbackName] = (payload) => {
+          if (settled) return;
+          cleanup();
+          resolve(payload);
+        };
+        script.onerror = () => {
+          if (settled) return;
+          cleanup();
+          reject(new Error("Recovery server tak pahunch nahi paaye. Baad mein dobara try karo."));
+        };
+        const requestUrl = new URL(SHEETS_ENDPOINT.trim());
+        requestUrl.searchParams.set("action", "lookup");
+        requestUrl.searchParams.set("code", normalized);
+        requestUrl.searchParams.set("callback", callbackName);
+        requestUrl.searchParams.set("_", String(Date.now()));
+        script.async = true;
+        script.src = requestUrl.toString();
+        document.head.appendChild(script);
+      });
+    }
+
+    async function confirmRecoveryCodeSaved(code) {
+      for (let attempt = 0; attempt < 3; attempt += 1) {
+        try {
+          const response = await lookupRecoveryRecord(code);
+          if (response && response.ok && response.record) return true;
+          if (response && response.error && !["not_found", "lookup_failed"].includes(response.error)) return false;
+        } catch (error) {
+          // Retry for a slow Google Sheet write or a brief network delay.
+        }
+        if (attempt < 2) await new Promise((resolve) => window.setTimeout(resolve, 450 * (attempt + 1)));
+      }
+      return false;
+    }
 
     function playSantaGreeting() {
       if (santaSpeechRequested || !santaGreeting.paused) return;
@@ -1121,36 +1270,132 @@
         return;
       }
 
+      if (!pendingSubmission || pendingSubmission.name !== name || pendingSubmission.age !== age || pendingSubmission.wish !== wish) {
+        try {
+          pendingSubmission = { name, age, wish, recoveryCode: createRecoveryCode() };
+        } catch (error) {
+          formStatus.textContent = error.message || "Secure recovery code nahi bana. Updated browser mein dobara try karo.";
+          return;
+        }
+      }
+      const recoveryCode = pendingSubmission.recoveryCode;
+
       startSleighCelebration();
       submitButton.disabled = true;
-      submitButton.innerHTML = "<span>✨</span> Submitting...";
+      submitButton.innerHTML = "<span>✨</span> Saving and creating your code...";
       try {
+        let saveConfirmed = false;
         if (SHEETS_ENDPOINT.trim()) {
           await fetch(SHEETS_ENDPOINT.trim(), {
             method: "POST",
             mode: "no-cors",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify({ name, age, wish, website: honeypot })
+            body: JSON.stringify({ name, age, wish, website: honeypot, recoveryCode })
           });
+          saveConfirmed = await confirmRecoveryCodeSaved(recoveryCode);
         }
-        form.hidden = true;
+
         thankYou.hidden = false;
         document.getElementById("thanksTitle").textContent = `Wish express रवाना हो गई, ${name}! 🎁`;
         playSantaStory(name, wish);
-        document.getElementById("thanksCopy").textContent = SHEETS_ENDPOINT.trim()
-          ? "आपकी wish Google Sheet में भेज दी गई है। अब नीचे Christmas countdown देखो!"
-          : "आपका form और countdown demo में चल रहा है। Sheet connect होने के बाद wish save होगी।";
+        recoveryCodeCard.hidden = !SHEETS_ENDPOINT.trim();
+        if (SHEETS_ENDPOINT.trim()) {
+          newRecoveryCode.textContent = recoveryCode;
+          recoveryConfirmation.textContent = saveConfirmed
+            ? "Google Sheet mein tumhari wish aur code save hone ki pushti ho gayi."
+            : "Sheet se save hone ki pushti nahi mili. Code sambhal kar rakho; neeche isi code se check karo, aur agar na mile toh same details ke saath Submit dobara dabao.";
+          recoveryConfirmation.className = `recovery-status ${saveConfirmed ? "success" : "error"}`;
+          document.getElementById("thanksCopy").textContent = saveConfirmed
+            ? "Tumhari wish save ho gayi. Code ko note kar lo—refresh ya doosre phone par isi code se wish aur countdown wapas mil jayega."
+            : "Countdown ready hai, lekin Google Sheet se save confirmation nahi mila. Neeche code se check kar sakte ho ya same details ke saath dobara Submit kar sakte ho.";
+          form.hidden = saveConfirmed;
+          if (saveConfirmed) {
+            pendingSubmission = null;
+            formStatus.textContent = "";
+          } else {
+            form.hidden = false;
+            formStatus.textContent = "Save confirm nahi hua. Same details ke saath Submit dobara dabao; wahi recovery code reuse hoga.";
+          }
+        } else {
+          form.hidden = true;
+          document.getElementById("thanksCopy").textContent = "Aapka form aur countdown demo mein chal raha hai. Sheet connect hone ke baad wish aur recovery code save honge.";
+        }
         demoWarning.hidden = Boolean(SHEETS_ENDPOINT.trim());
         if (!SHEETS_ENDPOINT.trim()) {
-          demoWarning.textContent = "ध्यान दें: यह preview है — अभी आपकी wish save नहीं हुई है।";
+          demoWarning.textContent = "ध्यान दें: यह preview है — अभी wish या recovery code किसी spreadsheet में save नहीं हुआ है।";
         }
         startCountdown(name);
+        submitButton.disabled = false;
+        submitButton.innerHTML = saveConfirmed || !SHEETS_ENDPOINT.trim()
+          ? "<span>🎄</span> Submit"
+          : "<span>🔄</span> Retry saving this wish";
         window.setTimeout(() => countdownCard.scrollIntoView({ behavior: "smooth", block: "center" }), 100);
       } catch (error) {
         stopSleighCelebration();
-        formStatus.textContent = "Wish भेजने में दिक्कत हुई। Internet check करके फिर कोशिश करें।";
+        formStatus.textContent = "Wish save karne mein dikkat hui. Internet check karke same details ke saath dobara try karo—recovery code wahi rahega.";
         submitButton.disabled = false;
-        submitButton.innerHTML = "<span>🎄</span> Submit";
+        submitButton.innerHTML = "<span>🔄</span> Retry saving this wish";
+      }
+    });
+
+    recoveryCodeInput.addEventListener("input", () => {
+      recoveryCodeInput.value = recoveryCodeInput.value.toUpperCase();
+      recoveryStatus.textContent = "";
+      recoveryStatus.className = "recovery-status";
+    });
+
+    recoveryForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      recoveryResult.hidden = true;
+      recoveryStatus.textContent = "";
+      recoveryStatus.className = "recovery-status";
+      const code = normalizeRecoveryCode(recoveryCodeInput.value);
+      if (!code) {
+        recoveryStatus.textContent = "Code ka format check karo. Example: WISH-ABCD-EFGH-JKLM";
+        recoveryStatus.classList.add("error");
+        return;
+      }
+      recoveryCodeInput.value = code;
+      recoverWishButton.disabled = true;
+      recoverWishButton.textContent = "Wish dhoondh rahe hain...";
+      recoveryStatus.textContent = "Google Sheet se tumhari wish dhoondh rahe hain...";
+      try {
+        const response = await lookupRecoveryRecord(code);
+        if (!response || !response.ok || !response.record) {
+          recoveryStatus.textContent = response && response.error === "not_found"
+            ? "Is code se wish nahi mili. Code dobara check karo; nayi submissions ke code hi recover ho sakte hain."
+            : "Abhi wish retrieve nahi hui. Internet check karke kuch der baad dobara try karo.";
+          recoveryStatus.classList.add("error");
+          return;
+        }
+        const record = response.record;
+        recoveredIdentity.textContent = `${record.name || "Wish owner"} · Age ${record.age || "—"}`;
+        recoveredWish.textContent = record.wish || "";
+        recoveryResult.hidden = false;
+        recoveryStatus.textContent = "Wish mil gayi! Christmas countdown phir se shuru ho gaya. 🎄";
+        recoveryStatus.classList.add("success");
+        startCountdown(record.name || "Dost");
+        window.setTimeout(() => countdownCard.scrollIntoView({ behavior: "smooth", block: "center" }), 120);
+      } catch (error) {
+        recoveryStatus.textContent = error.message || "Abhi wish retrieve nahi hui. Baad mein dobara try karo.";
+        recoveryStatus.classList.add("error");
+      } finally {
+        recoverWishButton.disabled = false;
+        recoverWishButton.textContent = "Wish wapas dekho";
+      }
+    });
+
+    copyRecoveryCodeButton.addEventListener("click", async () => {
+      const code = newRecoveryCode.textContent.trim();
+      if (!code) return;
+      try {
+        await navigator.clipboard.writeText(code);
+        recoveryConfirmation.textContent = "Code clipboard mein copy ho gaya—ise private jagah save kar lo.";
+      } catch (error) {
+        recoveryCodeInput.value = code;
+        recoveryCodeInput.focus();
+        recoveryCodeInput.select();
+        recoveryConfirmation.textContent = "Code select kar diya hai; long-press karke Copy chuno aur safe jagah rakh lo.";
       }
     });
 
@@ -1163,6 +1408,15 @@
       animatedWish.textContent = "";
       storyCaption.textContent = "Santa aa rahe hain…";
       form.reset();
+      pendingSubmission = null;
+      recoveryCodeCard.hidden = true;
+      newRecoveryCode.textContent = "";
+      recoveryConfirmation.textContent = "";
+      recoveryConfirmation.className = "";
+      recoveryResult.hidden = true;
+      recoveryStatus.textContent = "";
+      recoveryStatus.className = "recovery-status";
+      recoveryCodeInput.value = "";
       charCount.textContent = "0 / 500";
       form.hidden = false;
       thankYou.hidden = true;
