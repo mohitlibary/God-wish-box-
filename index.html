@@ -128,6 +128,9 @@
     .count-number { color: #fff6e2; font-variant-numeric: tabular-nums; font-size: clamp(23px, 3vw, 32px); font-weight: 900; line-height: 1; letter-spacing: -.05em; }
     .count-unit small { color: #d7dfd5; font-size: 9px; font-weight: 750; letter-spacing: .03em; }
     .deadline { position: relative; z-index: 1; margin: 14px 0 0; color: #d2dacd; font-size: 10px; line-height: 1.55; }
+    .calendar-actions { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 13px; }
+    .calendar-link { display: flex; min-height: 40px; align-items: center; justify-content: center; gap: 6px; padding: 8px 9px; border: 1px solid rgba(239,200,121,.34); border-radius: 12px; background: rgba(255,241,219,.09); color: #fff1dc; font-size: 10px; font-weight: 850; line-height: 1.35; text-align: center; text-decoration: none; cursor: pointer; transition: transform .18s, background .18s; }
+    .calendar-link:hover { transform: translateY(-1px); background: rgba(255,241,219,.16); }
     .idea-card { padding: 22px 24px; border: 1px solid rgba(255,255,255,.13); background: rgba(255,255,255,.075); color: #fff8e9; box-shadow: 0 18px 50px rgba(0,0,0,.12); }
     .idea-card h3 { display: flex; align-items: center; gap: 9px; margin: 0 0 8px; font-size: 16px; }
     .idea-card > p { margin: 0; color: #d4ded4; font-size: 12px; line-height: 1.65; }
@@ -152,6 +155,7 @@
     .story-snowbank { position: absolute; right: -8%; bottom: -24px; left: -8%; z-index: 5; height: 49px; border-radius: 50% 50% 0 0 / 35% 35% 0 0; background: linear-gradient(180deg, #f7f5e9, #d8e3dc); box-shadow: 0 -3px 12px rgba(255,255,255,.18); }
     .story-santa { position: absolute; bottom: 20px; left: 6%; z-index: 4; display: flex; align-items: flex-end; gap: 0; opacity: 0; font-size: 43px; line-height: 1; filter: drop-shadow(0 5px 4px rgba(0,0,0,.25)); transform: translateX(-120px) translateY(7px); }
     .story-santa .sleigh { margin-left: -7px; font-size: 25px; }
+    .story-santa img { display: block; width: 150px; height: auto; filter: drop-shadow(0 5px 4px rgba(0,0,0,.28)); }
     .wish-envelope { position: absolute; bottom: 19px; left: 50%; z-index: 3; width: 178px; height: 108px; perspective: 500px; transform: translateX(-50%); }
     .envelope-back { position: absolute; inset: 0; z-index: 1; border: 1px solid #e6ca91; border-radius: 7px; background: #f1d99f; box-shadow: 0 8px 18px rgba(0,0,0,.22); }
     .envelope-sheet { position: absolute; right: 8px; bottom: 7px; left: 8px; z-index: 4; display: flex; flex-direction: column; gap: 4px; height: 91px; padding: 8px 9px; overflow: hidden; border: 1px solid #e8e0ce; border-radius: 5px; background: #fffdf6; color: #324338; opacity: 0; transform: translateY(34px) rotate(-1deg); }
@@ -223,6 +227,7 @@
       .story-stage { height: 178px; }
       .story-santa { left: 5%; font-size: 38px; }
       .story-santa .sleigh { font-size: 21px; }
+      .story-santa img { width: 132px; }
       .wish-envelope { width: min(158px, 50vw); height: 98px; bottom: 17px; }
       .envelope-sheet { height: 82px; padding: 7px; }
       .envelope-sheet span { max-height: 48px; font-size: 8px; }
@@ -308,14 +313,128 @@
       .primary-link { box-shadow: 0 8px 20px rgba(177,48,60,.24); }
     }
     .santa-emblem { appearance: none; -webkit-appearance: none; padding: 0; color: #fff7e9; cursor: pointer; font-family: inherit; transition: filter .2s, box-shadow .2s; }
+    .santa-emblem img { display: block; width: 88%; height: 88%; border-radius: 50%; object-fit: cover; filter: drop-shadow(0 7px 7px rgba(25,13,7,.22)); }
     .santa-emblem:hover { filter: brightness(1.12); box-shadow: 0 0 0 7px rgba(239,200,121,.1), 0 17px 45px rgba(0,0,0,.2); }
     .santa-emblem.fly-in { animation: santaFlyIn 1.02s cubic-bezier(.18,.84,.24,1) both; }
     .santa-emblem.speaking { animation: santaTalking .65s ease-in-out infinite; box-shadow: 0 0 0 8px rgba(239,200,121,.14), 0 0 34px rgba(239,200,121,.34); }
     .button-magic { animation: buttonMagic .44s ease both; }
     .sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0,0,0,0) !important; white-space: nowrap !important; border: 0 !important; }
+    .sleigh-overlay[hidden] { display: none !important; }
+    .sleigh-overlay { position: fixed; inset: 0; z-index: 9999; overflow: hidden; isolation: isolate; background: radial-gradient(ellipse at 50% 42%, #72513b 0%, #392417 53%, #20150e 100%); color: #fff4df; }
+    .sleigh-overlay::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(circle at 15% 24%, rgba(255,231,176,.2), transparent 17%), radial-gradient(circle at 83% 33%, rgba(255,231,176,.16), transparent 19%), radial-gradient(ellipse at 50% 100%, rgba(224,177,101,.2), transparent 42%); }
+    .sleigh-overlay::after { content: "✦     ✧       ✦       ✧     ✦"; position: absolute; inset: 0; z-index: -1; display: grid; place-items: center; color: rgba(255,232,179,.36); font-size: clamp(25px, 5vw, 54px); letter-spacing: 10vw; text-shadow: 0 0 28px rgba(255,227,161,.34); animation: sleighTwinkle 2.4s ease-in-out infinite alternate; }
+    .sleigh-snow { position: absolute; inset: -20%; z-index: 1; pointer-events: none; opacity: .72; background-image: radial-gradient(2px 2px at 25px 40px, #fff 98%, transparent), radial-gradient(3px 3px at 120px 120px, #fff5df 98%, transparent), radial-gradient(1.5px 1.5px at 205px 70px, #fff 98%, transparent), radial-gradient(2px 2px at 80px 210px, #fff4dc 98%, transparent); background-size: 250px 250px; animation: sleighSnow 7s linear infinite; }
+    .sleigh-message { position: absolute; z-index: 2; top: 12%; right: 18px; left: 18px; margin: 0; color: #fff7e9; text-align: center; text-shadow: 0 3px 18px rgba(0,0,0,.45); }
+    .sleigh-message span { display: block; color: #f4d18a; font-size: 10px; font-weight: 900; letter-spacing: .25em; }
+    .sleigh-message strong { display: block; margin-top: 10px; font-family: Georgia, "Noto Serif Devanagari", serif; font-size: clamp(25px, 5.2vw, 44px); line-height: 1.2; }
+    .sleigh-runner { position: absolute; z-index: 3; top: 55%; left: 50%; width: min(640px, 96vw); opacity: 0; transform: translate(-50%,-50%) translateX(-130vw); filter: drop-shadow(0 18px 24px rgba(0,0,0,.36)); }
+    .sleigh-runner img { display: block; width: 100%; height: auto; object-fit: contain; }
+    .sleigh-overlay.is-playing .sleigh-runner { animation: sleighAcross 7.35s cubic-bezier(.54,.05,.38,.96) both; }
+    .sleigh-overlay.is-playing .sleigh-message { animation: sleighTextIn .7s cubic-bezier(.2,.8,.2,1) both; }
+    .sleigh-skip { position: absolute; z-index: 5; top: calc(env(safe-area-inset-top, 0px) + 14px); right: max(14px, env(safe-area-inset-right, 0px)); min-height: 40px; padding: 9px 13px; border: 1px solid rgba(255,243,223,.38); border-radius: 999px; background: rgba(30,19,12,.48); color: #fff5e2; font-size: 12px; font-weight: 800; cursor: pointer; backdrop-filter: blur(8px); }
+    .sleigh-skip:hover { background: rgba(255,243,223,.16); }
     @keyframes santaFlyIn { 0% { opacity: .25; transform: translate(-145px,-82px) scale(.28) rotate(-24deg); } 58% { opacity: 1; transform: translate(13px,-10px) scale(1.14) rotate(6deg); } 78% { transform: translate(-4px,3px) scale(.97) rotate(-2deg); } 100% { opacity: 1; transform: translate(0,0) scale(1) rotate(0); } }
     @keyframes santaTalking { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-5px) scale(1.06); } }
     @keyframes buttonMagic { 0%,100% { filter: brightness(1); } 45% { filter: brightness(1.16); } }
+    @keyframes sleighAcross { 0% { opacity: 0; transform: translate(-50%,-50%) translateX(-132vw) translateY(25px) rotate(-5deg) scale(.68); } 12% { opacity: 1; } 50% { opacity: 1; transform: translate(-50%,-50%) translateX(0) translateY(-14px) rotate(1deg) scale(1); } 87% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%,-50%) translateX(132vw) translateY(22px) rotate(4deg) scale(.88); } }
+    @keyframes sleighSnow { from { transform: translate3d(-12px,-60px,0); } to { transform: translate3d(36px,150px,0); } }
+    @keyframes sleighTwinkle { from { opacity: .38; transform: scale(.98); } to { opacity: .82; transform: scale(1.03); } }
+    @keyframes sleighTextIn { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 560px) { .sleigh-message { top: 15%; } .sleigh-runner { top: 54%; width: 105vw; } }
+    @media (prefers-reduced-motion: reduce) { .sleigh-overlay.is-playing .sleigh-runner { animation: none !important; opacity: 1; transform: translate(-50%,-50%); } .sleigh-snow, .sleigh-overlay::after { animation: none !important; } }
+
+    /* ===== Mystery Gift Box + excitement features (countdown card) ===== */
+    .count-card { padding-top: 40px; }
+    .lights { position: absolute; top: 0; right: 16px; left: 16px; z-index: 3; display: flex; justify-content: space-between; height: 30px; pointer-events: none; }
+    .lights::before { content: ""; position: absolute; top: -7px; right: -6px; left: -6px; height: 22px; border-bottom: 2px solid rgba(239,200,121,.38); border-radius: 0 0 50% 50%; }
+    .lights i { position: relative; display: block; width: 9px; height: 13px; margin-top: 7px; border-radius: 50% 50% 55% 55%; background: #f6c453; box-shadow: 0 0 12px 3px rgba(246,196,83,.55); animation: bulbBlink 1.5s ease-in-out infinite alternate; }
+    .lights i::before { content: ""; position: absolute; top: -6px; left: 50%; width: 2px; height: 7px; background: rgba(239,200,121,.5); transform: translateX(-50%); }
+    .lights i:nth-child(3n+1) { background: #e85d63; box-shadow: 0 0 12px 3px rgba(232,93,99,.5); animation-delay: .25s; }
+    .lights i:nth-child(3n+2) { background: #a8d5a2; box-shadow: 0 0 12px 3px rgba(168,213,162,.45); animation-delay: .6s; }
+    .lights i:nth-child(4n) { margin-top: 11px; }
+    @keyframes bulbBlink { from { opacity: .45; filter: brightness(.8); } to { opacity: 1; filter: brightness(1.25); } }
+
+    .mystery-gift { position: relative; z-index: 1; margin-top: 16px; padding: 15px 13px 13px; overflow: hidden; border: 1px solid rgba(239,200,121,.3); border-radius: 19px; background: linear-gradient(180deg, rgba(255,241,219,.11), rgba(20,10,5,.16)); text-align: center; }
+    .mystery-gift::before { content: "✦ ✧ ✦"; position: absolute; top: 7px; right: 0; left: 0; color: rgba(244,209,139,.35); font-size: 9px; letter-spacing: .8em; pointer-events: none; }
+    .gift-kicker { margin: 2px 0 0; color: #f0cc7c; font-size: 9px; font-weight: 900; letter-spacing: .2em; }
+    .gift-title { margin: 5px 0 0; color: #fff3df; font-family: Georgia, "Noto Serif Devanagari", serif; font-size: 19px; line-height: 1.25; }
+    .gift-teaser { position: relative; display: inline-block; max-width: 94%; margin: 11px auto 0; padding: 8px 12px; border: 1px solid rgba(239,200,121,.35); border-radius: 13px; background: rgba(255,243,223,.1); color: #ffe9bd; font-size: 11px; font-weight: 750; line-height: 1.55; }
+    .gift-teaser::after { content: ""; position: absolute; bottom: -6px; left: 50%; width: 10px; height: 10px; border-right: 1px solid rgba(239,200,121,.35); border-bottom: 1px solid rgba(239,200,121,.35); background: #4a3120; transform: translateX(-50%) rotate(45deg); }
+    .gift-stage { position: relative; display: grid; min-height: 148px; place-items: center; padding-top: 16px; }
+    .gift-glow { position: absolute; top: 50%; left: 50%; width: 190px; height: 150px; border-radius: 50%; background: radial-gradient(circle, rgba(239,200,121,.32), rgba(239,200,121,.07) 55%, transparent 72%); transform: translate(-50%,-46%); animation: giftGlow 2.8s ease-in-out infinite; pointer-events: none; }
+    @keyframes giftGlow { 0%,100% { opacity: .65; transform: translate(-50%,-46%) scale(1); } 50% { opacity: 1; transform: translate(-50%,-46%) scale(1.1); } }
+    .gift-box { position: relative; width: 128px; height: 122px; padding: 0; border: 0; background: transparent; cursor: pointer; animation: giftIdle 5s ease-in-out infinite; -webkit-tap-highlight-color: transparent; }
+    .gift-box:hover { filter: brightness(1.1); }
+    .gift-box.is-peeking { animation: giftShake .55s ease; }
+    @keyframes giftIdle { 0%,84%,100% { transform: translateY(0) rotate(0); } 88% { transform: translateY(-3px) rotate(-2.4deg); } 92% { transform: translateY(-3px) rotate(2.4deg); } 96% { transform: translateY(0) rotate(-1.2deg); } }
+    @keyframes giftShake { 0%,100% { transform: translateX(0) rotate(0); } 18% { transform: translateX(-7px) rotate(-5deg); } 38% { transform: translateX(7px) rotate(5deg); } 58% { transform: translateX(-5px) rotate(-3.4deg); } 78% { transform: translateX(4px) rotate(2.4deg); } }
+    .gift-lid { position: absolute; top: 30px; left: 50%; z-index: 3; width: 136px; height: 30px; border: 1px solid rgba(255,225,170,.5); border-radius: 8px; background: linear-gradient(180deg, #d84f55, #b53140); box-shadow: 0 6px 14px rgba(0,0,0,.28), inset 0 2px 0 rgba(255,255,255,.25); transform: translateX(-50%); transition: transform .8s cubic-bezier(.2,.9,.3,1.25); }
+    .gift-lid .lid-ribbon { position: absolute; top: 0; bottom: 0; left: 50%; width: 22px; background: linear-gradient(90deg, #d9a84e, #f6d488, #d9a84e); transform: translateX(-50%); }
+    .gift-bow { position: absolute; top: -21px; left: 50%; z-index: 4; width: 62px; height: 26px; transform: translateX(-50%); }
+    .gift-bow .loop { position: absolute; top: 3px; width: 29px; height: 20px; border: 5px solid #f0c268; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; background: rgba(246,212,136,.25); box-shadow: inset 0 0 4px rgba(120,70,10,.35); }
+    .gift-bow .loop.left { left: 0; transform: rotate(-24deg); }
+    .gift-bow .loop.right { right: 0; transform: rotate(24deg); }
+    .gift-bow .knot { position: absolute; top: 8px; left: 50%; width: 15px; height: 15px; border-radius: 5px; background: linear-gradient(145deg, #f6d488, #d9a84e); box-shadow: 0 2px 5px rgba(0,0,0,.25); transform: translateX(-50%); }
+    .gift-body { position: absolute; top: 58px; left: 50%; z-index: 2; width: 114px; height: 62px; overflow: hidden; border: 1px solid rgba(255,225,170,.4); border-radius: 6px 6px 10px 10px; background: linear-gradient(160deg, #c93e48, #9e2836); box-shadow: 0 12px 22px rgba(0,0,0,.32), inset 0 2px 0 rgba(255,255,255,.16); transform: translateX(-50%); }
+    .gift-body .body-ribbon { position: absolute; top: 0; bottom: 0; left: 50%; width: 22px; background: linear-gradient(90deg, #d9a84e, #f6d488, #d9a84e); transform: translateX(-50%); }
+    .gift-body .body-shine { position: absolute; top: 0; bottom: 0; left: 8px; width: 20px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.14), transparent); transform: skewX(-12deg); }
+    .gift-reveal { position: absolute; top: 16px; left: 50%; z-index: 1; font-size: 34px; opacity: 0; transform: translateX(-50%) translateY(16px) scale(.4); transition: opacity .45s ease .25s, transform .6s cubic-bezier(.2,.9,.3,1.4) .25s; pointer-events: none; }
+    .gift-lock { position: absolute; right: 2px; bottom: 2px; z-index: 5; display: grid; width: 32px; height: 32px; place-items: center; border: 1px solid rgba(255,243,223,.55); border-radius: 50%; background: linear-gradient(145deg, #f6d488, #c9973f); box-shadow: 0 4px 10px rgba(0,0,0,.3); font-size: 15px; }
+    .gift-box.is-open { animation: none; cursor: default; }
+    .gift-box.is-open .gift-lid { transform: translateX(-118%) translateY(-30px) rotate(-26deg); }
+    .gift-box.is-open .gift-reveal { opacity: 1; transform: translateX(-50%) translateY(-8px) scale(1.15); }
+    .gift-box.is-charged .gift-lock { box-shadow: 0 0 0 5px rgba(239,200,121,.16), 0 0 18px rgba(239,200,121,.55); }
+    .burst-spark { position: absolute; top: 56%; left: 50%; z-index: 6; color: #f6d488; font-size: 15px; pointer-events: none; animation: burstFly .85s cubic-bezier(.15,.8,.3,1) forwards; }
+    @keyframes burstFly { 0% { opacity: 1; transform: translate(-50%,-50%) scale(.5) rotate(0); } 100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.25) rotate(160deg); } }
+    .gift-status { min-height: 17px; margin: 2px 0 0; color: #e8d3ac; font-size: 10px; font-weight: 700; line-height: 1.5; }
+    .gift-status strong { color: #f6d488; }
+    .excitement-line { margin: 5px 0 0; color: #fff0d0; font-size: 11px; font-weight: 800; line-height: 1.55; }
+    .magic-wrap { margin-top: 13px; text-align: left; }
+    .magic-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #f3d9a4; font-size: 10px; font-weight: 900; letter-spacing: .06em; }
+    .magic-head output { color: #fff3df; font-variant-numeric: tabular-nums; }
+    .magic-track { height: 11px; margin-top: 6px; overflow: hidden; border: 1px solid rgba(239,200,121,.32); border-radius: 999px; background: rgba(0,0,0,.28); }
+    .magic-fill { width: 4%; height: 100%; border-radius: inherit; background: repeating-linear-gradient(115deg, #d84f55 0 12px, #efc879 12px 24px, #fff1dc 24px 30px); background-size: 200% 100%; box-shadow: 0 0 14px rgba(239,200,121,.45); transition: width 1.1s cubic-bezier(.2,.8,.2,1); animation: magicStripes 2.6s linear infinite; }
+    @keyframes magicStripes { from { background-position: 0 0; } to { background-position: 60px 0; } }
+    .milestone-pill { display: inline-block; margin-top: 9px; padding: 6px 10px; border: 1px dashed rgba(239,200,121,.5); border-radius: 999px; background: rgba(239,200,121,.09); color: #ffe3a6; font-size: 10px; font-weight: 850; line-height: 1.45; }
+    .daily-hint { display: flex; align-items: flex-start; gap: 9px; margin-top: 12px; padding: 10px 11px; border: 1px solid rgba(255,241,219,.16); border-radius: 13px; background: rgba(0,0,0,.18); text-align: left; }
+    .daily-hint .hint-icon { flex: 0 0 auto; font-size: 19px; line-height: 1.2; }
+    .daily-hint p { margin: 0; color: #efdfc2; font-size: 10.5px; line-height: 1.6; }
+    .daily-hint p strong { display: block; color: #f6d488; font-size: 9px; letter-spacing: .14em; }
+
+    /* ===== Tap-to-open letter from Santa ===== */
+    .santa-letter { position: relative; z-index: 1; margin-top: 13px; }
+    .letter-toggle { display: flex; width: 100%; min-height: 58px; align-items: center; gap: 10px; padding: 9px 12px; border: 1px solid rgba(239,200,121,.42); border-radius: 15px; background: linear-gradient(135deg, rgba(255,241,219,.14), rgba(160,97,49,.15)); color: #fff3df; text-align: left; cursor: pointer; box-shadow: 0 8px 20px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.08); transition: transform .18s, background .18s, border-color .18s; }
+    .letter-toggle:hover { transform: translateY(-2px); border-color: rgba(239,200,121,.7); background: rgba(255,241,219,.17); }
+    .letter-envelope-icon { display: grid; width: 40px; height: 40px; flex: 0 0 40px; place-items: center; border: 1px solid rgba(239,200,121,.36); border-radius: 12px; background: rgba(53,31,18,.38); font-size: 21px; }
+    .letter-toggle-copy { display: grid; flex: 1; gap: 2px; }
+    .letter-toggle-copy strong { color: #ffe6ad; font-size: 12px; font-weight: 900; }
+    .letter-toggle-copy small { color: #e5d1b4; font-size: 10px; line-height: 1.4; }
+    .letter-chevron { color: #f2cd7e; font-size: 20px; font-weight: 900; transition: transform .25s; }
+    .letter-toggle[aria-expanded="true"] .letter-chevron { transform: rotate(180deg); }
+    .letter-content[hidden] { display: none !important; }
+    .letter-content.is-opening { animation: letterUnfold .48s cubic-bezier(.2,.8,.25,1) both; transform-origin: top center; }
+    .letter-paper { position: relative; margin-top: 9px; padding: 16px 15px 14px; overflow: hidden; border: 1px solid #e7cd9a; border-radius: 14px; background: linear-gradient(145deg, #fff8e9 0%, #f8e9ca 68%, #eed7b0 100%); color: #503622; text-align: left; box-shadow: 0 12px 28px rgba(0,0,0,.18), inset 0 0 0 4px rgba(255,255,255,.28); }
+    .letter-paper::before { content: "✦   ✧   ✦"; position: absolute; top: 9px; right: 11px; color: #c89b52; font-size: 10px; letter-spacing: .12em; opacity: .75; }
+    .letter-kicker { margin: 0 0 10px; color: #a04b42; font-size: 8px; font-weight: 950; letter-spacing: .14em; }
+    .letter-greeting { margin: 0 0 8px; color: #653d25; font-family: Georgia, "Noto Serif Devanagari", serif; font-size: 16px; font-weight: 900; }
+    .letter-paragraph { margin: 0 0 9px; color: #594535; font-size: 11px; line-height: 1.72; }
+    .letter-signoff { margin: 11px 0 0; padding-top: 9px; border-top: 1px dashed rgba(143,92,49,.34); color: #6b5038; font-size: 11px; line-height: 1.65; }
+    .letter-signoff strong { display: inline-block; margin-top: 2px; color: #a33a40; font-family: Georgia, serif; font-size: 14px; }
+    @keyframes letterUnfold { from { opacity: 0; transform: translateY(-8px) scaleY(.88); } to { opacity: 1; transform: translateY(0) scaleY(1); } }
+    @media (max-width: 560px) { .letter-paper { padding: 14px 12px; } .letter-paragraph { font-size: 10.5px; } }
+    .idea-list .idea-chip { padding: 7px 10px; border: 1px solid rgba(239,200,121,.28); border-radius: 999px; background: rgba(37,23,15,.25); color: #f8e9d2; font: inherit; font-size: 10px; font-weight: 750; cursor: pointer; transition: transform .18s, background .18s; }
+    .idea-list .idea-chip:hover { transform: translateY(-2px); background: rgba(239,200,121,.18); }
+    .count-number.tick { animation: secondTick .45s ease; }
+    @keyframes secondTick { 0% { transform: scale(1); } 40% { transform: scale(1.14); color: #f6d488; } 100% { transform: scale(1); } }
+    @media (max-width: 560px) {
+      .count-card { padding-top: 38px; }
+      .gift-stage { min-height: 140px; }
+      .gift-box { transform-origin: 50% 90%; scale: .92; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .gift-box, .gift-glow, .lights i, .magic-fill { animation: none !important; }
+      .burst-spark { display: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -355,7 +474,7 @@
           <span class="art-spark spark-c" aria-hidden="true">✦</span>
           <span class="art-spark spark-d" aria-hidden="true">✧</span>
           <span class="moon" aria-hidden="true">☾</span>
-          <button class="santa-emblem" id="santaTalkButton" type="button" aria-label="Tap Santa to hear his English greeting" aria-pressed="false">🎅</button>
+          <button class="santa-emblem" id="santaTalkButton" type="button" aria-label="Tap Santa to hear his English greeting" aria-pressed="false"><img src="santa-avatar.png" alt="" decoding="async"></button>
           <div class="gift-row" aria-hidden="true"><span>🎁</span><span>🎄</span><span>🎁</span></div>
           <div class="art-caption">🔊 Santa ko sunne ke liye kahin bhi tap karo</div>
         </div>
@@ -390,7 +509,7 @@
             </div>
             <div class="field">
               <label for="wish">मेरी Christmas wish है... <span class="required">*</span></label>
-              <textarea id="wish" name="wish" maxlength="500" placeholder="अपनी wish यहाँ लिखो — दिल से, जितनी प्यारी हो उतनी! 🎄" required></textarea>
+              <textarea id="wish" name="wish" maxlength="500" placeholder="अपनी wish यहाँ enter करो" required></textarea>
               <div class="field-hint"><span>अपनी एक wish लिखें (अधिकतम 500 अक्षर)</span><span id="charCount">0 / 500</span></div>
             </div>
             <button class="submit-button" id="submitButton" type="submit"><span>🎄</span> Submit</button>
@@ -404,7 +523,7 @@
                 <span class="story-moon">☾</span>
                 <span class="story-star one">✦</span><span class="story-star two">✧</span><span class="story-star three">✦</span>
                 <span class="story-tree left">🎄</span><span class="story-tree right">🌲</span>
-                <div class="story-santa"><span>🎅</span><span class="sleigh">🛷</span></div>
+                <div class="story-santa"><img src="santa-sleigh.png" alt="" decoding="async"></div>
                 <div class="wish-envelope">
                   <div class="envelope-back"></div>
                   <div class="envelope-sheet"><small>YOUR WISH FOR SANTA</small><span id="animatedWish"></span></div>
@@ -424,6 +543,7 @@
 
         <div class="right-stack">
           <section class="count-card locked" id="countdownCard" aria-labelledby="countdownTitle">
+            <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
             <div class="count-top">
               <span class="count-label">🎄 CHRISTMAS NIGHT COUNTDOWN</span>
               <span class="lock-pill" id="lockPill">🔒 LOCKED</span>
@@ -436,16 +556,71 @@
               <div class="count-unit"><span class="count-number" id="minutes">--</span><small>मिनट</small></div>
               <div class="count-unit"><span class="count-number" id="seconds">--</span><small>सेकंड</small></div>
             </div>
-            <p class="deadline" id="deadline">⏰ Countdown: 25 Dec की रात खत्म होते ही — 26 Dec 2026, 12:00 AM IST.</p>
+
+            <div class="mystery-gift" id="mysteryGift">
+              <p class="gift-kicker">🎁 SANTA'S SEALED SURPRISE 🎁</p>
+              <h3 class="gift-title">Timer के नीचे… एक <em>बंद Gift Box!</em></h3>
+              <p class="gift-teaser" id="giftTeaser" role="status" aria-live="polite">🔒 Santa ने इसे जादू से seal किया है… यह 25 Dec, 12:00 AM पर ही खुलेगा!</p>
+              <div class="gift-stage" id="giftStage">
+                <span class="gift-glow" aria-hidden="true"></span>
+                <button class="gift-box" id="giftBoxButton" type="button" aria-label="Band gift box — kholne ki koshish karo">
+                  <span class="gift-lid" aria-hidden="true">
+                    <span class="gift-bow"><span class="loop left"></span><span class="loop right"></span><span class="knot"></span></span>
+                    <span class="lid-ribbon"></span>
+                  </span>
+                  <span class="gift-body" aria-hidden="true"><span class="body-ribbon"></span><span class="body-shine"></span></span>
+                  <span class="gift-reveal" aria-hidden="true">🎉</span>
+                  <span class="gift-lock" id="giftLock" aria-hidden="true">🔒</span>
+                </button>
+              </div>
+              <p class="gift-status" id="giftStatus">Box bilkul band hai · Peek tries: <strong>0</strong> 👀</p>
+              <p class="excitement-line" id="excitementLine">✨ Box को tap करके देखो — khulega, ya Santa mana karenge?</p>
+              <div class="magic-wrap">
+                <div class="magic-head"><span>🔮 CHRISTMAS MAGIC METER</span><output id="magicPercent" for="magicFill">…</output></div>
+                <div class="magic-track"><div class="magic-fill" id="magicFill"></div></div>
+                <span class="milestone-pill" id="milestonePill">🏅 Magic milestones load ho rahe hain…</span>
+              </div>
+              <div class="daily-hint">
+                <span class="hint-icon" aria-hidden="true">🎅</span>
+                <p><strong>SANTA KA AAJ KA HINT</strong><span id="dailyHint">Santa soch rahe hain…</span></p>
+              </div>
+            </div>
+
+            <section class="santa-letter" aria-label="Santa's Christmas letter">
+              <button class="letter-toggle" id="santaLetterToggle" type="button" aria-expanded="false" aria-controls="santaLetterContent">
+                <span class="letter-envelope-icon" id="letterEnvelopeIcon" aria-hidden="true">💌</span>
+                <span class="letter-toggle-copy"><strong id="letterToggleText">Santa ka khaas khat</strong><small id="letterToggleHint">Tap karke kholo · andar Christmas magic hai ✨</small></span>
+                <span class="letter-chevron" id="letterChevron" aria-hidden="true">⌄</span>
+              </button>
+              <div class="letter-content" id="santaLetterContent" hidden>
+                <article class="letter-paper">
+                  <p class="letter-kicker">✉️ A LITTLE CHRISTMAS NOTE · 25 DECEMBER</p>
+                  <p class="letter-greeting">Hey, mere pyare dost! 🎅✨</p>
+                  <p class="letter-paragraph">Main Santa Claus hoon. Tumhe aur tumhare poore parivaar ko dil se <strong>Merry Christmas!</strong> 🎄🎁</p>
+                  <p class="letter-paragraph">Apni wish hamesha dil se likhna. Meri dil se dua hai ki tumhara pyaara sa sapna sach ho. Apne sapnon ke liye himmat aur koshish banaye rakhna—tumhara hausla hi tumhara sabse bada jaadu hai! 🌟💫</p>
+                  <p class="letter-paragraph">25 December tak khush raho, muskurate raho aur apne parivaar ke saath pyaare pal bitao. Countdown mein main tumse phir milunga! 🛷❄️</p>
+                  <p class="letter-signoff">I hope you have a wonderful day! 😊<br>Dher saara pyaar,<br><strong>Santa Claus 🎅❤️</strong></p>
+                </article>
+              </div>
+            </section>
+
+            <p class="deadline" id="deadline">⏰ Countdown: 24 Dec की रात खत्म होते ही — 25 Dec 2026, 12:00 AM IST.</p>
+            <div class="calendar-actions" aria-label="Christmas countdown calendar reminder">
+              <a class="calendar-link" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Santa%27s%20Wish%20Box%20-%20Countdown%20ends&amp;dates=20261224T183000Z%2F20261224T190000Z&amp;details=The%20countdown%20reaches%20its%20target%3A%2012%3A00%20AM%20IST%20on%2025%20December%202026.%20Open%20Santa%27s%20Wish%20Box%20to%20see%20the%20countdown.&amp;ctz=Asia%2FKolkata" target="_blank" rel="noopener noreferrer">📅 Google Calendar</a>
+              <a class="calendar-link" href="christmas-countdown-reminder.ics" download="christmas-countdown-reminder.ics">📥 Other calendars (.ics)</a>
+            </div>
           </section>
 
           <aside class="idea-card">
             <h3><span aria-hidden="true">🌟</span> Wish में क्या लिखें?</h3>
             <p>कोई भी ऐसी चीज़ लिखो जो तुम्हें सच में खुश करे — एक छोटा सपना, कोई किताब, खेल, सीखने की चीज़ या बस अपने मन की बात।</p>
+            <p style="margin:10px 0 0;color:#f6d488;font-size:10px;font-weight:800;">👇 Kisi idea par tap karo — wish box mein khud bhar jayega!</p>
             <div class="idea-list">
-              <span>🎨 कुछ नया सीखना</span>
-              <span>📚 पसंदीदा किताब</span>
-              <span>💝 दिल की बात</span>
+              <button class="idea-chip" type="button" data-wish="Santa, mujhe kuch naya seekhna hai — ek nayi kala ya skill jisse main bohut khush houn! 🎨">🎨 कुछ नया सीखना</button>
+              <button class="idea-chip" type="button" data-wish="Santa, mujhe meri pasandeeda kitaab chahiye jo main bohut dinon se padhna chahta/chahti hoon! 📚">📚 पसंदीदा किताब</button>
+              <button class="idea-chip" type="button" data-wish="Santa, meri dil ki ek khaas baat hai jo mein aapko batana chahta/chahti hoon… 💝">💝 दिल की बात</button>
+              <button class="idea-chip" type="button" data-wish="Santa, mujhe apne doston aur parivar ke saath ek bohut hi mazedaar din bitana hai! 🥳">🥳 दोस्तों के साथ मस्ती</button>
+              <button class="idea-chip" type="button" data-wish="Santa, mujhe ek naya khel ya khilona chahiye jisse khelete hue bohut maza aaye! 🧸">🧸 नया खेल-खिलौना</button>
             </div>
           </aside>
         </div>
@@ -458,18 +633,29 @@
     </footer>
   </div>
 
+  <div class="sleigh-overlay" id="sleighOverlay" hidden aria-hidden="true">
+    <div class="sleigh-snow" aria-hidden="true"></div>
+    <p class="sleigh-message"><span>✨ THE WISH EXPRESS ✨</span><strong>Tumhari wish submit ho gayi hai! 🎁 25 tak wait karo — tab tak khush raho! ✨</strong></p>
+    <div class="sleigh-runner" aria-hidden="true">
+      <img src="santa-sleigh.png" alt="" decoding="async" loading="eager" fetchpriority="high">
+    </div>
+    <button class="sleigh-skip" id="sleighSkip" type="button" aria-label="Skip Santa's sleigh animation">Skip ✕</button>
+  </div>
   <audio id="santaGreeting" src="santa-greeting.mp3" preload="auto" playsinline></audio>
+  <audio id="sleighSong" src="jingle-bells-chimes.wav" preload="auto" playsinline></audio>
   <span id="santaAudioStatus" class="sr-only" role="status" aria-live="polite"></span>
   <script>
     // Paste the Web App URL from your new Google Sheet Apps Script deployment here.
     // Leave blank for a clearly labelled local preview/demo (submissions will NOT be saved).
     const SHEETS_ENDPOINT = "https://script.google.com/macros/s/AKfycbwbEa2q0pjCb7HHDFJ7LWoX3s1m_PLvIUpztGSzJCZdxrrq6JcEBiW_7Mh2rTj70JFV/exec";
-    const CHRISTMAS_TARGET = new Date("2026-12-26T00:00:00+05:30").getTime();
+    const CHRISTMAS_TARGET = new Date("2026-12-25T00:00:00+05:30").getTime();
 
     const form = document.getElementById("wishForm");
     const writeWishButton = document.getElementById("writeWishButton");
     const santaTalkButton = document.getElementById("santaTalkButton");
     const santaGreeting = document.getElementById("santaGreeting");
+    const sleighSong = document.getElementById("sleighSong");
+    const sleighOverlay = document.getElementById("sleighOverlay");
     const santaAudioStatus = document.getElementById("santaAudioStatus");
     const formStatus = document.getElementById("formStatus");
     const submitButton = document.getElementById("submitButton");
@@ -484,9 +670,21 @@
     const santaStory = document.getElementById("santaStory");
     const storyCaption = document.getElementById("storyCaption");
     const animatedWish = document.getElementById("animatedWish");
+    const giftBoxButton = document.getElementById("giftBoxButton");
+    const giftStage = document.getElementById("giftStage");
+    const giftTeaser = document.getElementById("giftTeaser");
+    const giftStatus = document.getElementById("giftStatus");
+    const giftLock = document.getElementById("giftLock");
+    const excitementLine = document.getElementById("excitementLine");
+    const magicFill = document.getElementById("magicFill");
+    const magicPercent = document.getElementById("magicPercent");
+    const milestonePill = document.getElementById("milestonePill");
+    const dailyHint = document.getElementById("dailyHint");
     let countdownInterval = null;
     let storyTimers = [];
     let santaSpeechRequested = false;
+    let sleighTimer = null;
+    let sleighHideTimer = null;
 
     function playSantaGreeting() {
       if (santaSpeechRequested || !santaGreeting.paused) return;
@@ -557,7 +755,64 @@
       santaAudioStatus.textContent = "Santa's voice audio could not be loaded.";
     });
 
-    document.querySelectorAll(".share-button, .primary-link, .secondary-link, .submit-button, .another-button").forEach((control) => {
+    function finishSleighCelebration() {
+      if (sleighTimer) clearTimeout(sleighTimer);
+      sleighTimer = null;
+      if (sleighHideTimer) clearTimeout(sleighHideTimer);
+      sleighOverlay.classList.remove("is-playing");
+      sleighHideTimer = window.setTimeout(() => {
+        if (!sleighOverlay.classList.contains("is-playing")) {
+          sleighOverlay.hidden = true;
+          sleighOverlay.setAttribute("aria-hidden", "true");
+        }
+      }, 360);
+    }
+
+    function stopSleighCelebration() {
+      sleighSong.pause();
+      try { sleighSong.currentTime = 0; } catch (error) {}
+      finishSleighCelebration();
+    }
+
+    function startSleighCelebration() {
+      if (!sleighOverlay || !sleighSong) return;
+      if (!santaGreeting.paused) {
+        santaGreeting.pause();
+        santaGreeting.currentTime = 0;
+      }
+      santaSpeechRequested = false;
+      santaTalkButton.classList.remove("speaking");
+      santaTalkButton.setAttribute("aria-pressed", "false");
+      if (sleighTimer) clearTimeout(sleighTimer);
+      if (sleighHideTimer) clearTimeout(sleighHideTimer);
+      sleighSong.pause();
+      try { sleighSong.currentTime = 0; } catch (error) {}
+      sleighOverlay.hidden = false;
+      sleighOverlay.setAttribute("aria-hidden", "false");
+      sleighOverlay.classList.remove("is-playing");
+      void sleighOverlay.offsetWidth;
+      sleighOverlay.classList.add("is-playing");
+      const playback = sleighSong.play();
+      if (playback && typeof playback.catch === "function") {
+        playback.catch(() => {
+          santaAudioStatus.textContent = "Santa's sleigh music could not play, but the fly-by animation is still running.";
+        });
+      }
+      sleighTimer = window.setTimeout(stopSleighCelebration, 8200);
+    }
+
+    sleighSong.addEventListener("ended", finishSleighCelebration);
+    document.getElementById("sleighSkip").addEventListener("click", stopSleighCelebration);
+
+    // Ordinary taps play Santa's greeting; submitting plays the sleigh song instead.
+    document.addEventListener("click", (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      if (target && target.closest("#santaTalkButton, #submitButton, #sleighSkip")) return;
+      if (!sleighOverlay.hidden) return;
+      playSantaGreeting();
+    });
+
+    document.querySelectorAll(".share-button, .primary-link, .secondary-link, .calendar-link, .letter-toggle, .submit-button, .another-button").forEach((control) => {
       control.addEventListener("click", () => {
         control.classList.remove("button-magic");
         void control.offsetWidth;
@@ -589,11 +844,236 @@
       charCount.textContent = `${wishField.value.length} / 500`;
     });
 
+    /* ===== Mystery Gift Box: sealed surprise under the timer ===== */
+    let peekTries = 0;
+    let giftOpened = false;
+    let giftCharged = false;
+    let giftAudioCtx = null;
+    const ADVENT_START = new Date("2026-12-01T00:00:00+05:30").getTime();
+    const giftTeasers = [
+      "🤫 Abhi nahi! Santa ne kaha hai — pehle countdown khatm hone do!",
+      "👀 Santa dekh rahe hain… box abhi bhi band hai, try karte raho!",
+      "🎅 Ho-ho… ruko! Is box mein kuch bohut hi khaas band hai!",
+      "✨ Box hil raha hai?! Lagta hai andar jadoo jaag raha hai…",
+      "⏳ Thoda aur intezaar — jitna intezaar, utna bada surprise!",
+      "🦌 Reindeer bol rahe hain: '25 Dec se pehle bilkul mat kholna!'",
+      "🔮 Magic meter badh raha hai… box khulne ka time paas aa raha hai!",
+      "🎁 Jigyasa (curiosity) achhi hai! Par seal abhi bhi bohut mazboot hai!"
+    ];
+    const santaHints = [
+      "Aaj ek chhoti-si acchai karo — Santa ki list mein naam chamkega! ✨",
+      "Apni wish ko ek kagaz par likh kar takiye ke neeche rakho… Santa kehte hain, sapne pakke hote hain! 📜",
+      "Aaj kisi dost ko bina wajah khush karo — yahi asli Christmas magic hai! 💝",
+      "Thandi hawa mein garam doodh/coffee piyo aur apni wish ke baare mein socho! ☕",
+      "Apne kamre ki ek chhoti safai karo — naye saal ki khushiyon ke liye jagah banao! 🧹",
+      "Aaj apne pasandeeda gaane par jhoomo — Santa ko khush bachche bohut pasand hain! 🎶",
+      "Kisi buzurg ki madad karo — Santa ki diary mein yeh bohut bada star banta hai! ⭐",
+      "Aaj jaldi so jana — Santa ki gaddi sapno se hokar guzregi! 🛷",
+      "Apni wish ko ek baar pyaar se phir padho — tumhare sapne tumhare liye bahut khaas hain! ✨",
+      "Aaj ek naya shabd ya nayi cheez seekho — Santa ko seekhne wale bohut pyaare lagte hain! 📚",
+      "Ghar par ek chhota sa diya/candle jaisi roshni ki planning karo — umeed ki roshni! 🕯️",
+      "Apni purani khilona/kitaab kisi chhote bachche ko do — khushi dugni ho jati hai! 🧸",
+      "Aaj aasmaan ki taraf dekh kar ek taara dhundho aur wish mango! 🌟",
+      "Apne parivar ke saath haso-khelo — wahi Santa ka sabse bada gift hai! 👨‍👩‍👧",
+      "Ek thank-you note likho kisi ke liye — Santa ko shukrana bohut pasand hai! 💌",
+      "Aaj apne pasandeeda khaane ki khushboo ka maza lo — celebration ki taiyaari! 🍪",
+      "Thoda sa samay bina phone ke bitao — asli duniya mein bhi jadoo hai! 🌲",
+      "Apni wish ko zor se bolo — brahmaand sun raha hai, Santa bhi! 📣",
+      "Aaj kisi ki taareef karo — dil khush karna bhi ek kala hai! 🌷",
+      "Apne sapno ki ek chhoti list banao — Santa ko list bohut pasand hai! 📝",
+      "Ghar ke ek kone ko sajao — Christmas ka swagat aise hi hota hai! 🎄",
+      "Aaj apne aap se ek accha vaada karo aur use nibhao! 🤝",
+      "Doston ke saath ek purani yaad taza karo — hasi sabse badi daulat hai! 😄",
+      "Kal ki taiyaari aaj karo — Santa mehnat karne walon ko bohut pyaar karte hain! 💪",
+      "Bas ek din aur ka jadoo… apni wish ko dil mein phir se dohrao! 🎁"
+    ];
+
+    function giftChime() {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!giftAudioCtx) giftAudioCtx = new AC();
+        if (giftAudioCtx.state === "suspended") giftAudioCtx.resume();
+        const notes = [1318.5, 1568, 2093];
+        notes.forEach((freq, i) => {
+          const osc = giftAudioCtx.createOscillator();
+          const gain = giftAudioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = freq;
+          const t = giftAudioCtx.currentTime + i * 0.09;
+          gain.gain.setValueAtTime(0.0001, t);
+          gain.gain.exponentialRampToValueAtTime(0.12, t + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
+          osc.connect(gain).connect(giftAudioCtx.destination);
+          osc.start(t); osc.stop(t + 0.55);
+        });
+      } catch (error) { /* chime is a bonus; ignore audio errors */ }
+    }
+
+    function burstSparkles(count) {
+      if (!giftStage || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const symbols = ["✦", "✧", "❄", "✨", "⭐"];
+      for (let i = 0; i < count; i++) {
+        const spark = document.createElement("span");
+        spark.className = "burst-spark";
+        spark.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 55 + Math.random() * 95;
+        spark.style.setProperty("--tx", `${Math.cos(angle) * dist}px`);
+        spark.style.setProperty("--ty", `${Math.sin(angle) * dist - 22}px`);
+        spark.style.fontSize = `${11 + Math.random() * 11}px`;
+        giftStage.appendChild(spark);
+        window.setTimeout(() => spark.remove(), 900);
+      }
+    }
+
+    function setGiftTeaser(text) { if (giftTeaser) giftTeaser.textContent = text; }
+
+    function openGift() {
+      if (giftOpened || !giftBoxButton) return;
+      giftOpened = true;
+      giftBoxButton.classList.add("is-open");
+      giftBoxButton.setAttribute("aria-label", "Gift box khul gaya — Merry Christmas!");
+      if (giftLock) giftLock.textContent = "🔓";
+      setGiftTeaser("🎉 MERRY CHRISTMAS! Band box KHUL GAYA — Santa ka surprise tumhare saamne hai!");
+      if (giftStatus) giftStatus.innerHTML = "Box khul chuka hai 🎁 · <strong>Santa ka surprise mil gaya!</strong>";
+      if (excitementLine) excitementLine.textContent = "🎄✨ Apni wish wale se baat karo — aaj tumhara din hai!";
+      if (milestonePill) milestonePill.textContent = "🏆 FINAL BADGE: Christmas Champion — tumne poora intezaar kiya!";
+      burstSparkles(30);
+      giftChime();
+      window.setTimeout(() => burstSparkles(18), 450);
+    }
+
+    function updateGiftExcitement(remainingMs) {
+      if (!magicFill) return;
+      const daysLeft = Math.ceil(remainingMs / (24 * 60 * 60 * 1000));
+      const total = Math.max(1, CHRISTMAS_TARGET - ADVENT_START);
+      const elapsed = Math.min(total, Math.max(0, CHRISTMAS_TARGET - remainingMs - ADVENT_START));
+      const percent = remainingMs <= 0 ? 100 : Math.max(4, Math.round((elapsed / total) * 100));
+      magicFill.style.width = `${percent}%`;
+      magicPercent.textContent = `${percent}% magic`;
+      if (remainingMs <= 0) { openGift(); return; }
+      const milestones = [100, 50, 30, 20, 15, 10, 7, 5, 3, 2, 1];
+      const next = milestones.find((m) => daysLeft > m);
+      if (milestonePill) {
+        milestonePill.textContent = next
+          ? `🏅 Agla magic milestone: sirf ${next} din bache wala badge — abhi ${daysLeft} din baaki!`
+          : daysLeft === 1
+            ? "🏅 AAKHIRI DIN! Kal isi time box khul jayega… taiyaar raho! 🎁"
+            : `🏅 Sirf ${daysLeft} din baaki — bada badge unlock hone wala hai!`;
+      }
+      if (excitementLine && !giftCharged) {
+        excitementLine.textContent = daysLeft > 30
+          ? "✨ Box ko tap karke dekho — khulega, ya Santa mana karenge?"
+          : daysLeft > 7
+            ? `🔥 Sirf ${daysLeft} din! Box ke andar ki chamak badhti ja rahi hai…`
+            : daysLeft > 1
+              ? `😲 Bas ${daysLeft} din!! Box hilna shuru ho gaya hai — dekho toh sahi!`
+              : "🤯 KAL CHRISTMAS HAI! Aaj raat Santa ki gaddi aane wali hai!";
+      } else if (excitementLine && giftCharged) {
+        excitementLine.textContent = daysLeft > 1
+          ? `🎁 Tumhari wish seal ho chuki hai! Bas ${daysLeft} din ka intezaar…`
+          : "🤯 Bas kuch ghante! Santa ki gaddi nikal padi hai…";
+      }
+    }
+
+    function setDailyHint() {
+      if (!dailyHint) return;
+      let dayIndex;
+      try {
+        const parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", day: "numeric", month: "numeric" }).formatToParts(new Date());
+        const get = (type) => Number((parts.find((p) => p.type === type) || {}).value || 0);
+        const month = get("month"); const day = get("day");
+        dayIndex = month === 12 && day >= 1 && day <= 25 ? day - 1 : (day + month) % santaHints.length;
+      } catch (error) {
+        dayIndex = new Date().getDate() % santaHints.length;
+      }
+      dailyHint.textContent = santaHints[dayIndex];
+    }
+
+    if (giftBoxButton) {
+      giftBoxButton.addEventListener("click", (event) => {
+        event.stopPropagation();
+        if (giftOpened) { burstSparkles(16); giftChime(); return; }
+        peekTries += 1;
+        giftBoxButton.classList.remove("is-peeking");
+        void giftBoxButton.offsetWidth;
+        giftBoxButton.classList.add("is-peeking");
+        window.setTimeout(() => giftBoxButton.classList.remove("is-peeking"), 600);
+        burstSparkles(10 + Math.min(14, peekTries));
+        giftChime();
+        setGiftTeaser(giftTeasers[(peekTries - 1) % giftTeasers.length]);
+        if (giftStatus) {
+          giftStatus.innerHTML = giftCharged
+            ? `Tumhari wish andar seal hai 🔒 · Peek tries: <strong>${peekTries}</strong> — Santa hass rahe hain! 😄`
+            : `Box bilkul band hai 🔒 · Peek tries: <strong>${peekTries}</strong> — ${peekTries >= 5 ? "Santa impressed hain tumhari jigyasa se! 👀" : "Santa dekh rahe hain 👀"}`;
+        }
+      });
+    }
+
+    const santaLetterToggle = document.getElementById("santaLetterToggle");
+    const santaLetterContent = document.getElementById("santaLetterContent");
+    const letterToggleText = document.getElementById("letterToggleText");
+    const letterToggleHint = document.getElementById("letterToggleHint");
+    const letterEnvelopeIcon = document.getElementById("letterEnvelopeIcon");
+    const letterChevron = document.getElementById("letterChevron");
+    let letterCloseTimer = null;
+
+    santaLetterToggle.addEventListener("click", () => {
+      if (letterCloseTimer) clearTimeout(letterCloseTimer);
+      const isOpen = santaLetterToggle.getAttribute("aria-expanded") === "true";
+      if (isOpen) {
+        santaLetterToggle.setAttribute("aria-expanded", "false");
+        letterToggleText.textContent = "Santa ka khaas khat";
+        letterToggleHint.textContent = "Tap karke kholo · andar Christmas magic hai ✨";
+        letterEnvelopeIcon.textContent = "💌";
+        letterChevron.textContent = "⌄";
+        santaLetterContent.classList.remove("is-opening");
+        letterCloseTimer = window.setTimeout(() => { santaLetterContent.hidden = true; }, 220);
+        return;
+      }
+      santaLetterContent.hidden = false;
+      santaLetterToggle.setAttribute("aria-expanded", "true");
+      letterToggleText.textContent = "Santa ka khat band karein";
+      letterToggleHint.textContent = "Khat khul gaya · Santa ka pyaar yahin hai ✨";
+      letterEnvelopeIcon.textContent = "📜";
+      letterChevron.textContent = "⌃";
+      santaLetterContent.classList.remove("is-opening");
+      void santaLetterContent.offsetHeight;
+      santaLetterContent.classList.add("is-opening");
+    });
+
+    document.querySelectorAll(".idea-chip").forEach((chip) => {
+      chip.addEventListener("click", (event) => {
+        event.stopPropagation();
+        const idea = chip.getAttribute("data-wish") || "";
+        wishField.value = idea;
+        wishField.dispatchEvent(new Event("input", { bubbles: true }));
+        document.getElementById("wishForm").scrollIntoView({ behavior: "smooth", block: "center" });
+        window.setTimeout(() => wishField.focus({ preventScroll: true }), 450);
+      });
+    });
+
+    setDailyHint();
+    updateGiftExcitement(Math.max(0, CHRISTMAS_TARGET - Date.now()));
+    window.setInterval(() => {
+      if (!countdownCard.classList.contains("active")) {
+        updateGiftExcitement(Math.max(0, CHRISTMAS_TARGET - Date.now()));
+      }
+    }, 30000);
+
     function startCountdown(name) {
       countdownCard.classList.add("active");
       countdownCard.classList.remove("locked");
       lockPill.textContent = "✨ UNLOCKED";
       lockPill.classList.add("unlocked");
+      giftCharged = true;
+      if (giftBoxButton && !giftOpened) giftBoxButton.classList.add("is-charged");
+      if (!giftOpened) {
+        setGiftTeaser(`🎁 ${name}, tumhari wish is band box ke andar SEAL ho gayi hai! 25 Dec, 12:00 AM par hi khulega!`);
+        if (giftStatus) giftStatus.innerHTML = `Wish seal ho gayi 🔒 · Peek tries: <strong>${peekTries}</strong> — ab sirf intezaar! ⏳`;
+        burstSparkles(16);
+      }
       document.getElementById("countdownTitle").textContent = `${name}, Christmas countdown शुरू!`;
       countCopy.textContent = "अब Christmas night तक की उलटी गिनती शुरू हो गई है। अपनी wish के लिए थोड़ा-सा जादू रास्ते में है! 🎁";
       const update = () => {
@@ -610,6 +1090,11 @@
         Object.entries(values).forEach(([id, value]) => {
           document.getElementById(id).textContent = String(value).padStart(2, "0");
         });
+        const secEl = document.getElementById("seconds");
+        secEl.classList.remove("tick");
+        void secEl.offsetWidth;
+        secEl.classList.add("tick");
+        updateGiftExcitement(remaining);
         if (remaining === 0) {
           countCopy.textContent = "Christmas night आ गई! आपकी wish का जादुई पल है। 🎄✨";
           document.getElementById("deadline").textContent = "🎁 Merry Christmas! अब आपकी wish पर host से बात करने का समय है।";
@@ -636,6 +1121,7 @@
         return;
       }
 
+      startSleighCelebration();
       submitButton.disabled = true;
       submitButton.innerHTML = "<span>✨</span> Submitting...";
       try {
@@ -661,6 +1147,7 @@
         startCountdown(name);
         window.setTimeout(() => countdownCard.scrollIntoView({ behavior: "smooth", block: "center" }), 100);
       } catch (error) {
+        stopSleighCelebration();
         formStatus.textContent = "Wish भेजने में दिक्कत हुई। Internet check करके फिर कोशिश करें।";
         submitButton.disabled = false;
         submitButton.innerHTML = "<span>🎄</span> Submit";
@@ -668,6 +1155,7 @@
     });
 
     document.getElementById("anotherWish").addEventListener("click", () => {
+      stopSleighCelebration();
       if (countdownInterval) clearInterval(countdownInterval);
       storyTimers.forEach((timer) => clearTimeout(timer));
       storyTimers = [];
@@ -685,10 +1173,18 @@
       countdownCard.classList.add("locked");
       lockPill.textContent = "🔒 LOCKED";
       lockPill.classList.remove("unlocked");
+      giftCharged = false;
+      peekTries = 0;
+      if (!giftOpened && giftBoxButton) {
+        giftBoxButton.classList.remove("is-charged");
+        setGiftTeaser("🔒 Santa ने इसे जादू से seal किया है… यह 25 Dec, 12:00 AM पर ही खुलेगा!");
+        if (giftStatus) giftStatus.innerHTML = "Box bilkul band hai · Peek tries: <strong>0</strong> 👀";
+        updateGiftExcitement(Math.max(0, CHRISTMAS_TARGET - Date.now()));
+      }
       document.getElementById("countdownTitle").textContent = "अपनी wish भेजो और timer खोलो";
       countCopy.textContent = "Submit करते ही Christmas की रात तक आपका countdown शुरू होगा।";
       ["days", "hours", "minutes", "seconds"].forEach((id) => document.getElementById(id).textContent = "--");
-      document.getElementById("deadline").textContent = "⏰ Countdown: 25 Dec की रात खत्म होते ही — 26 Dec 2026, 12:00 AM IST.";
+      document.getElementById("deadline").textContent = "⏰ Countdown: 24 Dec की रात खत्म होते ही — 25 Dec 2026, 12:00 AM IST.";
       form.scrollIntoView({ behavior: "smooth", block: "center" });
     });
 
