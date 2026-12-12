@@ -51,6 +51,36 @@
     @keyframes bob { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-9px) rotate(2deg); } }
     @keyframes twinkle { 0%,100% { opacity: .55; transform: scale(.82); } 50% { opacity: 1; transform: scale(1.18); } }
     @keyframes giftPop { 0% { transform: scale(.72) rotate(-7deg); opacity: .4; } 75% { transform: scale(1.08) rotate(3deg); } 100% { transform: scale(1) rotate(0); opacity: 1; } }
+
+    /* First-visit envelope screen: tap anywhere on the card to reveal the Wish Box. */
+    .welcome-gate { position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center; overflow-y: auto; padding: max(18px, env(safe-area-inset-top)) 18px max(18px, env(safe-area-inset-bottom)); background: radial-gradient(ellipse at 18% 10%, rgba(212,75,78,.22), transparent 31%), radial-gradient(ellipse at 85% 88%, rgba(239,200,121,.15), transparent 30%), linear-gradient(145deg, #21130d, #3b2418 55%, #1d100b); opacity: 1; visibility: visible; transition: opacity .55s ease; }
+    .welcome-gate[hidden] { display: none !important; }
+    .welcome-card { position: relative; display: grid; width: min(470px, 100%); justify-items: center; padding: clamp(22px, 6vw, 38px); overflow: hidden; border: 1px solid rgba(239,200,121,.34); border-radius: 28px; background: linear-gradient(155deg, rgba(255,243,223,.105), rgba(86,48,28,.46)); box-shadow: 0 28px 80px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.08); text-align: center; }
+    .welcome-card::before, .welcome-card::after { content: "✦"; position: absolute; color: rgba(244,211,143,.7); animation: twinkle 2.5s ease-in-out infinite; pointer-events: none; }
+    .welcome-card::before { top: 24px; left: 24px; font-size: 19px; }
+    .welcome-card::after { right: 24px; bottom: 26px; font-size: 15px; animation-delay: .7s; }
+    .welcome-kicker { margin: 0 0 11px; color: #f0cf89; font-size: 10px; font-weight: 950; letter-spacing: .2em; }
+    .welcome-title { max-width: 390px; margin: 0; color: #fff3df; font-family: Georgia, "Noto Serif Devanagari", serif; font-size: clamp(24px, 7vw, 34px); font-weight: 850; line-height: 1.23; }
+    .welcome-copy { margin: 10px 0 5px; color: #e5d3bb; font-size: 13px; line-height: 1.6; }
+    .welcome-open-button { display: grid; width: min(330px, 100%); justify-items: center; gap: 10px; margin: 5px 0 0; padding: 8px 10px 7px; border: 0; border-radius: 20px; background: transparent; color: #fff3df; cursor: pointer; touch-action: manipulation; }
+    .welcome-open-button:focus-visible { outline: 3px solid #e9bb64; outline-offset: 5px; }
+    .welcome-envelope { position: relative; display: block; width: min(286px, 72vw); height: clamp(154px, 37vw, 188px); perspective: 900px; filter: drop-shadow(0 20px 23px rgba(0,0,0,.3)); }
+    .welcome-envelope-back { position: absolute; inset: 21px 4px 5px; z-index: 1; border: 1px solid rgba(255,241,219,.55); border-radius: 12px; background: linear-gradient(145deg, #e3c18a, #bc8757); }
+    .welcome-envelope-paper { position: absolute; right: 13%; bottom: 14px; left: 13%; z-index: 2; display: grid; height: 71%; align-content: center; justify-items: center; gap: 5px; padding: 11px; border: 1px solid #e8d5b4; border-radius: 9px; background: linear-gradient(145deg, #fff9ed, #f1dfc1); color: #573522; transform: translateY(0); transition: transform .82s cubic-bezier(.2,.85,.25,1) .12s; }
+    .welcome-envelope-paper span { color: #a14743; font-size: 9px; font-weight: 950; letter-spacing: .17em; }
+    .welcome-envelope-paper strong { font-family: Georgia, serif; font-size: clamp(16px, 4vw, 21px); }
+    .welcome-envelope-paper small { color: #7d644a; font-size: 10px; }
+    .welcome-envelope-front { position: absolute; inset: 21px 4px 5px; z-index: 3; border-radius: 0 0 12px 12px; background: linear-gradient(135deg, #d9ad72, #b67d4b); clip-path: polygon(0 0, 50% 57%, 100% 0, 100% 100%, 0 100%); }
+    .welcome-envelope-flap { position: absolute; top: 21px; left: 4px; z-index: 4; width: calc(100% - 8px); height: 62%; border-radius: 10px 10px 0 0; background: linear-gradient(145deg, #e3bf83, #c28b56); clip-path: polygon(0 0, 100% 0, 50% 100%); transform: rotateX(0deg); transform-origin: 50% 0; backface-visibility: hidden; transition: transform .72s cubic-bezier(.2,.7,.25,1); }
+    .welcome-envelope-seal { position: absolute; top: 51%; left: 50%; z-index: 5; display: grid; width: 43px; height: 43px; place-items: center; border: 2px solid rgba(255,243,223,.68); border-radius: 50%; background: radial-gradient(circle at 35% 25%, #e96b64, #ad303c); box-shadow: 0 5px 12px rgba(67,25,21,.24); font-size: 22px; transform: translate(-50%, -50%); transition: opacity .22s ease, transform .3s ease; }
+    .welcome-tap-label { display: inline-flex; min-height: 43px; align-items: center; justify-content: center; gap: 8px; padding: 0 20px; border: 1px solid rgba(239,200,121,.43); border-radius: 999px; background: linear-gradient(135deg, #d04a50, #a92f3b); color: #fffaf1; box-shadow: 0 9px 22px rgba(169,47,59,.25); font-size: 12px; font-weight: 950; letter-spacing: .16em; }
+    .welcome-tap-label::before { content: "👆"; font-size: 15px; }
+    .welcome-footer { margin: 7px 0 0; color: #e2cdb1; font-size: 10px; line-height: 1.5; }
+    .welcome-gate.is-opening { opacity: 0; pointer-events: none; transition-delay: .78s; }
+    .welcome-gate.is-opening .welcome-envelope-flap { transform: rotateX(-175deg); }
+    .welcome-gate.is-opening .welcome-envelope-paper { transform: translateY(-74px); }
+    .welcome-gate.is-opening .welcome-envelope-seal { opacity: 0; transform: translate(-50%, -50%) scale(.5); }
+    @media (max-height: 700px) { .welcome-card { padding: 18px 20px; } .welcome-copy { margin: 7px 0 2px; } .welcome-envelope { height: 152px; } .welcome-envelope-paper { height: 70%; } }
     .shell { position: relative; z-index: 1; width: min(1120px, calc(100% - 48px)); margin: 0 auto; padding-bottom: 36px; }
     .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 25px 0 17px; }
     .brand { display: inline-flex; align-items: center; gap: 11px; color: #fff9ef; text-decoration: none; font-size: 16px; font-weight: 800; letter-spacing: -.02em; }
@@ -204,6 +234,13 @@
     .recovery-copy { padding: 8px 10px; border: 1px solid #d1b98f; border-radius: 9px; background: #fff; color: #62472d; font-size: 10px; font-weight: 850; cursor: pointer; }
     .recovery-code-note { color: #765b3c !important; }
     @media (max-width: 420px) { .recovery-form { grid-template-columns: 1fr; } .recovery-action { width: 100%; } .recovery-code-value { font-size: 14px; } }
+    .share-joy-cta { display: flex; align-items: center; gap: 14px; margin: 23px 0 0; padding: 17px 20px; border: 1px solid rgba(239,200,121,.28); border-radius: 19px; background: linear-gradient(115deg, rgba(208,74,80,.18), rgba(239,200,121,.1)); color: #fff3df; box-shadow: 0 14px 36px rgba(0,0,0,.13), inset 0 1px 0 rgba(255,255,255,.06); }
+    .share-joy-mark { display: grid; width: 48px; height: 48px; flex: 0 0 48px; place-items: center; border: 1px solid rgba(239,200,121,.28); border-radius: 15px; background: rgba(255,241,219,.09); font-size: 25px; }
+    .share-joy-copy { display: grid; flex: 1; gap: 4px; }
+    .share-joy-copy strong { color: #f5d58e; font-size: 14px; font-weight: 900; line-height: 1.35; }
+    .share-joy-copy span { color: #e5d3bb; font-size: 11px; line-height: 1.5; }
+    .share-bottom-button { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 8px; padding: 0 16px; border: 1px solid rgba(239,200,121,.42); border-radius: 13px; background: linear-gradient(135deg, #d04a50, #a92f3b); color: #fffaf1; box-shadow: 0 8px 20px rgba(169,47,59,.23); font-size: 12px; font-weight: 900; cursor: pointer; transition: transform .18s, box-shadow .18s, filter .18s; }
+    .share-bottom-button:hover { transform: translateY(-2px); box-shadow: 0 12px 25px rgba(169,47,59,.32); filter: brightness(1.04); }
     .footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 25px 4px 0; color: rgba(238,240,228,.72); font-size: 10px; line-height: 1.6; }
     .footer strong { color: #f4d28e; }
     .footer a { color: #f4d28e; }
@@ -261,6 +298,10 @@
       .story-tree { font-size: 28px; }
       .story-tree.right { font-size: 24px; }
       .idea-card { padding: 18px; border-radius: 20px; }
+      .share-joy-cta { flex-direction: column; align-items: stretch; gap: 10px; padding: 16px; border-radius: 18px; text-align: center; }
+      .share-joy-mark { margin: 0 auto; }
+      .share-joy-copy strong { font-size: 13px; }
+      .share-bottom-button { width: 100%; min-height: 46px; }
       .footer { flex-direction: column; align-items: center; text-align: center; gap: 5px; padding-top: 19px; }
     }
     @media (max-width: 360px) {
@@ -464,8 +505,26 @@
   </style>
 </head>
 <body>
+  <section class="welcome-gate" id="welcomeGate" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="welcome-card">
+      <p class="welcome-kicker">🎅 SANTA'S MAIL · CHRISTMAS 2026</p>
+      <h2 class="welcome-title" id="welcomeTitle">This year, write your wish instead of just saying it! ✨</h2>
+      <p class="welcome-copy">Envelope par tap karo aur apna Christmas Wish Box kholo.</p>
+      <button class="welcome-open-button" id="welcomeOpenButton" type="button" aria-label="Tap to open Santa's letter and enter the Wish Box">
+        <span class="welcome-envelope" aria-hidden="true">
+          <span class="welcome-envelope-back"></span>
+          <span class="welcome-envelope-paper"><span>A LETTER FOR YOU</span><strong>Santa's Wish Box</strong><small>Christmas magic is waiting ✨</small></span>
+          <span class="welcome-envelope-front"></span>
+          <span class="welcome-envelope-flap"></span>
+          <span class="welcome-envelope-seal">🎅</span>
+        </span>
+        <span class="welcome-tap-label" id="welcomeTapLabel">TAP TO OPEN</span>
+      </button>
+      <p class="welcome-footer">✦ Tumhari Christmas wish yahan tumhara intezaar kar rahi hai ✦</p>
+    </div>
+  </section>
   <div class="snow-layer" aria-hidden="true"></div>
-  <div class="shell">
+  <div class="shell" id="wishBoxShell" aria-hidden="true" inert>
     <header class="topbar">
       <a class="brand" href="#top" aria-label="Santa's Wish Box home">
         <span class="brand-mark" aria-hidden="true">🎁</span>
@@ -685,6 +744,15 @@
       </section>
     </main>
 
+    <section class="share-joy-cta" aria-label="Share Santa's Wish Box">
+      <span class="share-joy-mark" aria-hidden="true">🎄🎁</span>
+      <div class="share-joy-copy">
+        <strong>Christmas ki khushi sabke saath baanto!</strong>
+        <span>Wish Box apne doston aur family ko bhejo—unhe bhi apni wish likhne do.</span>
+      </div>
+      <button class="share-bottom-button" id="shareButtonBottom" type="button">📲 Share Wish Box</button>
+    </section>
+
     <footer class="footer">
       <span>बनाई गई Christmas की थोड़ी-सी जादुई खुशी के लिए <strong>✨</strong></span>
       <span>🎄 Wish भेजो और countdown शुरू करो · Happy Christmas!</span>
@@ -708,6 +776,10 @@
     const SHEETS_ENDPOINT = "https://script.google.com/macros/s/AKfycbwbEa2q0pjCb7HHDFJ7LWoX3s1m_PLvIUpztGSzJCZdxrrq6JcEBiW_7Mh2rTj70JFV/exec";
     const CHRISTMAS_TARGET = new Date("2026-12-25T00:00:00+05:30").getTime();
 
+    const welcomeGate = document.getElementById("welcomeGate");
+    const welcomeOpenButton = document.getElementById("welcomeOpenButton");
+    const welcomeTapLabel = document.getElementById("welcomeTapLabel");
+    const wishBoxShell = document.getElementById("wishBoxShell");
     const form = document.getElementById("wishForm");
     const writeWishButton = document.getElementById("writeWishButton");
     const santaTalkButton = document.getElementById("santaTalkButton");
@@ -755,6 +827,21 @@
     let sleighTimer = null;
     let sleighHideTimer = null;
     let pendingSubmission = null;
+
+    welcomeGate.addEventListener("click", (event) => {
+      if (welcomeGate.hidden || welcomeGate.classList.contains("is-opening")) return;
+      event.preventDefault();
+      event.stopPropagation();
+      welcomeOpenButton.disabled = true;
+      welcomeTapLabel.textContent = "OPENING YOUR WISH BOX…";
+      welcomeGate.classList.add("is-opening");
+      const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.setTimeout(() => {
+        welcomeGate.hidden = true;
+        wishBoxShell.inert = false;
+        wishBoxShell.removeAttribute("aria-hidden");
+      }, reducedMotion ? 80 : 1450);
+    });
 
     const RECOVERY_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
@@ -883,7 +970,8 @@
     // The first tap anywhere starts Santa's greeting. After it finishes,
     // another tap can play it again. Tapping the Santa itself toggles pause.
     document.addEventListener("click", (event) => {
-      if (event.target instanceof Element && event.target.closest("#santaTalkButton")) return;
+      if (!welcomeGate.hidden) return;
+      if (event.target instanceof Element && event.target.closest("#santaTalkButton, #shareButton, #shareButtonBottom")) return;
       playSantaGreeting();
     });
 
@@ -955,13 +1043,14 @@
 
     // Ordinary taps play Santa's greeting; submitting plays the sleigh song instead.
     document.addEventListener("click", (event) => {
+      if (!welcomeGate.hidden) return;
       const target = event.target instanceof Element ? event.target : null;
-      if (target && target.closest("#santaTalkButton, #submitButton, #sleighSkip")) return;
+      if (target && target.closest("#santaTalkButton, #submitButton, #sleighSkip, #shareButton, #shareButtonBottom")) return;
       if (!sleighOverlay.hidden) return;
       playSantaGreeting();
     });
 
-    document.querySelectorAll(".share-button, .primary-link, .secondary-link, .calendar-link, .letter-toggle, .submit-button, .another-button").forEach((control) => {
+    document.querySelectorAll(".share-button, .share-bottom-button, .primary-link, .secondary-link, .calendar-link, .letter-toggle, .submit-button, .another-button").forEach((control) => {
       control.addEventListener("click", () => {
         control.classList.remove("button-magic");
         void control.offsetWidth;
@@ -1442,10 +1531,10 @@
       form.scrollIntoView({ behavior: "smooth", block: "center" });
     });
 
-    document.getElementById("shareButton").addEventListener("click", async () => {
+    async function shareWishBox() {
       const shareData = {
         title: "Santa's Wish Box · Christmas 2026",
-        text: "Santa's Wish Box par apni Christmas wish likho aur countdown check karo! 🎄🎁",
+        text: "Santa's Wish Box ko family aur doston ke saath share karo—Christmas ki khushi baanto! Apni wish likho aur countdown dekho. 🎄🎁",
         url: window.location.href
       };
       const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(`${shareData.text} ${shareData.url}`)}`;
@@ -1458,7 +1547,9 @@
         }
       }
       window.location.href = whatsappUrl;
-    });
+    }
+    document.getElementById("shareButton").addEventListener("click", shareWishBox);
+    document.getElementById("shareButtonBottom").addEventListener("click", shareWishBox);
   </script>
 </body>
 </html>
